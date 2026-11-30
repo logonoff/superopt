@@ -24,6 +24,16 @@ class MissionControlCloseHandler {
     }
 
     private var windowRects: [WindowEntry] = []
+    /// One compositor read per window per tick. `updateHover`'s two passes and
+    /// `updateOverlay` all ask about the same thumbnails within a tick, and each read is
+    /// a synchronous round trip to the window server — `CGSGetScreenRectForWindow`
+    /// rendezvouses with the server's CA transaction, which is slowest exactly while
+    /// Mission Control is animating. Cleared by every entry point, so nothing outlives
+    /// the tick that filled it.
+    private var liveRects: [UInt32: CGRect] = [:]
+    /// True while the follow tick is re-arming itself: `positionTimer` is nil for the
+    /// duration of each tick, so it cannot answer "are we following?" on its own.
+    private var following = false
     private var unclosableWIDs: Set<UInt32> = []
     private var closableWIDs: Set<UInt32> = []
     /// Consecutive unanswered AX reads per window — the window match or the
@@ -70,22 +80,52 @@ class MissionControlCloseHandler {
     /// Share the monitor's ticks for stationary-pointer hover and stable thumbnails.
     func missionControlDidTick(_ windowList: [[String: Any]]) {
         guard enabled else { return }
+        liveRects.removeAll(keepingCapacity: true)
         refreshWindowRects(from: windowList)
-        if positionTimer == nil { updatePosition() }
+        // Dropped again before anything is drawn from it. refreshWindowRects interleaves
+        // its reads with Accessibility round trips — on the first tick of a session it
+        // classifies every window, measured at 15-48 ms — so by the time the hover
+        // search runs, the rect read for an early window is that much out of date, and
+        // the button would be drawn where the thumbnail was rather than where the click
+        // path will look for it. Only the handful the prefilter admits are re-read.
+        liveRects.removeAll(keepingCapacity: true)
+        if !following { updatePosition() }
     }
 
     private func followThumbnail() {
         lastThumbnailMotion = ProcessInfo.processInfo.systemUptime
-        guard positionTimer == nil else { return }
+        guard !following else { return }
+        following = true
+        scheduleFollowTick(after: DisplayRefreshRate.frameInterval)
+    }
+
+    /// Re-armed at the end of each tick rather than repeating on a fixed interval, and
+    /// never sooner than the last tick took. A repeating frame-rate timer fires again
+    /// the moment a slow tick returns, so while the window server is slow to answer —
+    /// which is while thumbnails are moving, exactly when this timer runs — the tick
+    /// can have the main thread end to end. The event tap runs on that thread and waits
+    /// out whatever blocks it, so yielding at least as long as the work took keeps the
+    /// follow to half the thread at worst, degrading to whatever the server can
+    /// sustain and returning to the frame rate once reads are cheap again.
+    private func scheduleFollowTick(after delay: TimeInterval) {
+        positionTimer?.invalidate()
         positionTimer = Timer.scheduledTimer(
-            withTimeInterval: DisplayRefreshRate.frameInterval, repeats: true
+            withTimeInterval: delay, repeats: false
         ) { [weak self] _ in
             MainActor.assumeIsolated {
-                guard let self else { return }
+                guard let self, self.following else { return }
+                self.positionTimer = nil
+                let started = ProcessInfo.processInfo.systemUptime
+                self.liveRects.removeAll(keepingCapacity: true)
                 self.updatePosition()
-                if ProcessInfo.processInfo.systemUptime - self.lastThumbnailMotion >= 2 {
-                    self.stopTimer()
+                let now = ProcessInfo.processInfo.systemUptime
+                // updatePosition stops the follow itself once nothing is hovered or the
+                // thumbnail's rect stops reading — a closed Mission Control ends it so.
+                guard self.following, now - self.lastThumbnailMotion < 2 else {
+                    return self.stopTimer()
                 }
+                self.scheduleFollowTick(
+                    after: max(DisplayRefreshRate.frameInterval, now - started))
             }
         }
     }
@@ -97,8 +137,21 @@ class MissionControlCloseHandler {
     }
 
     private func stopTimer() {
+        following = false
         positionTimer?.invalidate()
         positionTimer = nil
+    }
+
+    /// The window's compositor rect, read at most once per tick. Nil when the read did
+    /// not answer. Only an answer is memoised: a failure is left for the next caller in
+    /// the same tick to retry, so `hoverRect`'s cached-rect fallback and `updateOverlay`
+    /// still take an independent read each and one flaky read cannot drop the button.
+    private func liveRect(of wid: UInt32) -> CGRect? {
+        if let cached = liveRects[wid] { return cached }
+        var rect = CGRect.zero
+        guard getScreenRect(cid, wid, &rect) == 0 else { return nil }
+        liveRects[wid] = rect
+        return rect
     }
 
     private func closeButtonCGRect(for windowRect: CGRect) -> CGRect {
@@ -133,8 +186,8 @@ class MissionControlCloseHandler {
         // so the hit test runs against where the button is drawn. The same
         // size floor as the overlay: no button is drawn below it, so no
         // click is consumed there either.
-        var live = CGRect.zero
-        guard getScreenRect(cid, entry.wid, &live) == 0,
+        liveRects.removeAll(keepingCapacity: true)
+        guard let live = liveRect(of: entry.wid),
               live.width > 60, live.height > 60,
               hitTestCGRect(for: live).contains(loc)
         else { return false }
@@ -151,6 +204,7 @@ class MissionControlCloseHandler {
         // fires no trigger — gets noticed.
         monitor.checkIfDue()
         guard monitor.isActive else { return false }
+        liveRects.removeAll(keepingCapacity: true)
         if updateHover(at: loc) { updateOverlay() }
         return false
     }
@@ -207,9 +261,7 @@ class MissionControlCloseHandler {
     /// Zero when neither qualifies — no button is drawn there, so nothing is
     /// hovered either.
     private func hoverRect(for entry: WindowEntry) -> CGRect {
-        var live = CGRect.zero
-        if getScreenRect(cid, entry.wid, &live) == 0,
-           live.width > 60, live.height > 60 {
+        if let live = liveRect(of: entry.wid), live.width > 60, live.height > 60 {
             return live
         }
         return (entry.rect.width > 60 && entry.rect.height > 60) ? entry.rect : .zero
@@ -221,6 +273,7 @@ class MissionControlCloseHandler {
         windowRects.removeAll()
         unclosableWIDs.removeAll(); closableWIDs.removeAll()
         axFailureCounts.removeAll()
+        liveRects.removeAll()
         stopTimer()
     }
 
@@ -245,8 +298,7 @@ class MissionControlCloseHandler {
                   let pid = info[kCGWindowOwnerPID as String] as? pid_t,
                   pid != myPID, !unclosableWIDs.contains(wid)
             else { continue }
-            var screenRect = CGRect.zero
-            guard getScreenRect(cid, wid, &screenRect) == 0,
+            guard let screenRect = liveRect(of: wid),
                   screenRect.width > 60, screenRect.height > 60 else { continue }
             if !closableWIDs.contains(wid) {
                 // A read that did not answer — the app busy, an AX timeout
@@ -279,11 +331,9 @@ class MissionControlCloseHandler {
 
     private func updateOverlay() {
         guard hoveredWID != 0 else { hideOverlay(); return }
-        var liveRect = CGRect.zero
-        guard getScreenRect(cid, hoveredWID, &liveRect) == 0,
-              liveRect.width > 60, liveRect.height > 60
+        guard let rect = liveRect(of: hoveredWID), rect.width > 60, rect.height > 60
         else { stopTimer(); hideOverlay(); return }
-        let cgBtn = closeButtonCGRect(for: liveRect)
+        let cgBtn = closeButtonCGRect(for: rect)
         let origin = KeyboardUtils.cgRectToNS(cgBtn).origin
         let moved = abs(origin.x - lastOverlayOrigin.x) > 0.5
             || abs(origin.y - lastOverlayOrigin.y) > 0.5
