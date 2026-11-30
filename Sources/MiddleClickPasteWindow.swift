@@ -71,25 +71,35 @@ extension MiddleClickPasteHandler {
     /// focused — the state the real click's activation produces — then
     /// re-checks whether the point sits in the app's focused text editor.
     /// Chromium's accessibility tree may still be building the first time,
-    /// so the check is retried each poll until the deadline, or until two
-    /// ready polls have found a non-Chromium focused element.
+    /// so the check is retried on each ready poll until the deadline, or
+    /// until two ready polls have found a non-Chromium focused element.
     private static func pollUntilTargetReady(_ state: DeferredPaste) {
         guard state.generation == MiddleClickPasteHandler.generation else { return }
+        // Chromium builds no accessibility tree until an assistive client asks, and a
+        // cold one takes ~2 s to publish after the opt-in — so the ask goes out on the
+        // first tick, which runs inside the tap callback while the click is still being
+        // let through, and is retried every tick until it lands, because a set against
+        // a busy app is not recorded. Once recorded this is a set-membership test. The
+        // classification below used to carry the ask as a side effect of a query it ran
+        // every tick; gating that query on `ready` would otherwise have held the ask
+        // back until the app came forward, which is far too late for a cold tree.
+        enableAccessibility(for: state.target.pid)
         let front = NSWorkspace.shared.frontmostApplication?.processIdentifier
         let focused = KeyboardUtils.focusedWindowID(pid: state.target.pid)
         let ready = front == state.target.pid && focused == state.target.windowID
-        let element = focusedTextElement(of: state.target.pid)
-        // The focused-editor classification is the Chromium shape only — an
-        // AppKit or Gecko focused element's ancestors can span unrelated UI
-        // (a tab bar) that the bounds walk would cover. WebKit answers the
-        // same attribute, so Safari page content passes the gate too — an
-        // accepted residual: only a click inside the focused field's own
-        // ancestor groups can misfire there, and no attribute separates
-        // WebKit from Chromium.
-        let engineElement = element.map(isChromiumElement) ?? false
-        let covers = engineElement
-            && element.map { textElementCovers($0, state.point) } == true
-        if ready && covers {
+        // Only asked once the target is frontmost with the clicked window focused,
+        // because that is the only state its answer is read in — everything below
+        // consults it under `ready`, and the opt-in it used to carry is now asked for
+        // above. A backgrounded Chromium app answers the query with
+        // kAXErrorCannotComplete anyway. The saving is small: what costs with another
+        // process over Accessibility is the first contact, about 25-30 ms, and by here
+        // the hit test, the opt-in and `focusedWindowID` have all already reached this
+        // one; a further query measures ~0.1 ms. This is for not asking a question
+        // whose answer is thrown away, not for the milliseconds.
+        let target = ready
+            ? classifyTarget(pid: state.target.pid, point: state.point)
+            : TargetClassification()
+        if ready && target.covers {
             let paste = {
                 clickWhenWindowIsFront(
                     at: state.point, expected: state.target, generation: state.generation
@@ -114,7 +124,7 @@ extension MiddleClickPasteHandler {
         }
 
         var next = state
-        if ready, element != nil, !engineElement {
+        if ready, target.element != nil, !target.isEngine {
             // The target's focused element is known and not Chromium-shaped,
             // so this click can never classify as a paste target — stop
             // rather than poll out the deadline. Two observations first

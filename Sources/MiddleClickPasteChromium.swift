@@ -99,7 +99,7 @@ extension MiddleClickPasteHandler {
     /// attribute reads back as `0` even once it has taken effect, so whether
     /// it is on has to be tracked here rather than queried. Pids are
     /// recycled, so entries are dropped when their process terminates.
-    private static func enableAccessibility(for pid: pid_t) {
+    static func enableAccessibility(for pid: pid_t) {
         installPidCleanupIfNeeded()
         guard !accessibilityEnabledPIDs.contains(pid) else { return }
         // Recorded only when there is no point trying again: on success, and
@@ -131,5 +131,28 @@ extension MiddleClickPasteHandler {
                 accessibilityEnabledPIDs.remove(app.processIdentifier)
             }
         }
+    }
+
+    /// Whether the point sits in the target's focused editor. The focused-editor
+    /// classification is the Chromium shape only — an AppKit or Gecko focused element's
+    /// ancestors can span unrelated UI (a tab bar) that the bounds walk would cover.
+    /// WebKit answers the same attribute, so Safari page content passes the gate too —
+    /// an accepted residual: only a click inside the focused field's own ancestor
+    /// groups can misfire there, and no attribute separates WebKit from Chromium.
+    struct TargetClassification {
+        /// Nil when the app answered no focused element at all.
+        var element: AXUIElement?
+        /// The focused element is the Chromium shape, so the bounds walk is meaningful.
+        var isEngine = false
+        /// The click point sits inside that editor.
+        var covers = false
+    }
+
+    static func classifyTarget(pid: pid_t, point: CGPoint) -> TargetClassification {
+        let element = focusedTextElement(of: pid)
+        let isEngine = element.map(isChromiumElement) ?? false
+        return TargetClassification(
+            element: element, isEngine: isEngine,
+            covers: isEngine && element.map { textElementCovers($0, point) } == true)
     }
 }
