@@ -45,13 +45,23 @@ class FinderCutHandler {
 
     /// Returns true if the event was consumed.
     func handleKeyDown(event: CGEvent) -> Bool {
-        guard mode != .off,
-              KeyboardUtils.isFinderApp(),
-              !KeyboardUtils.isFocusedOnTextField()
-        else { return false }
+        guard mode != .off, KeyboardUtils.isFinderApp() else { return false }
 
         let keyCode = event.getIntegerValueField(.keyboardEventKeycode)
         let flags = event.flags
+        // Only X, C and V under the mode's own modifier can be consumed below, so
+        // settle that from the event before asking Accessibility anything. The
+        // focused-element check is two synchronous round trips into Finder, and
+        // running it ahead of the key spent them on every keystroke typed there —
+        // arrow keys, Tab, and every letter of type-select — to reach a handler that
+        // could only ever act on three chords. Finder stalling on an unresponsive
+        // network volume is the ordinary way for those round trips to take their full
+        // timeout, and the event tap waits on this thread.
+        let modifier: CGEventFlags = mode == .control ? .maskControl : .maskCommand
+        guard flags.contains(modifier),
+              keyCode == Self.keyX || keyCode == Self.keyC || keyCode == Self.keyV,
+              !KeyboardUtils.isFocusedOnTextField()
+        else { return false }
         // Held keys autorepeat, and re-running the cut on every repeat would
         // re-post Finder's ⌘C and restart the confirmation window for as
         // long as the key is held.
