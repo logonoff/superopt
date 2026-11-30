@@ -131,6 +131,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func defaultsChanged(activatedApp: NSRunningApplication?) {
         excludedApps.reload()
         hotCorner.enabled = isEnabled("hotCornersEnabled")
+        // The ripple hands Mission Control one frame's head start; that needs the rate.
+        if hotCorner.enabled { DisplayRefreshRate.startTracking() }
         let wantsBg = isEnabled("menuBarBgEnabled")
             && !UserDefaults.standard.bool(forKey: "SLSMenuBarUseBlurredAppearance")
         if wantsBg { menuBarBackground.start() } else { menuBarBackground.stop() }
@@ -472,7 +474,23 @@ extension AppDelegate {
         }
         hotCorner.onTrigger = { [weak self] screen in
             self?.rippleAnimation.play(onScreen: screen)
-            self?.triggerMissionControl()
+            // One frame's head start, so the ripple is on screen before Mission Control
+            // begins animating. Its window is made on the spot and the transition holds
+            // up that window's first paint: measured from the real hot corner, 54 ms
+            // median (max 68) against 10 ms (max 18) with no Mission Control, and 13 ms
+            // with this. The ripple's clock starts when it is committed, so that wait is
+            // skipped rather than played, and the first frame drawn is further up the
+            // curve than it should be. Two frames measured no better than one. This does
+            // not stop the transition stalling the ripple mid-flight — see the ripple
+            // bullet in AGENTS.md; it only shortens the head the ripple loses.
+            DispatchQueue.main.asyncAfter(
+                deadline: .now() + DisplayRefreshRate.frameInterval
+            ) { [weak self] in
+                MainActor.assumeIsolated {
+                    guard self?.isEnabled("hotCornersEnabled") == true else { return }
+                    self?.triggerMissionControl()
+                }
+            }
         }
         // The Mission Control key toggles, so the same key that opens Mission Control closes it.
         // The close-button handler is already polling and notices on its next tick;
