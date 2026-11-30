@@ -45,9 +45,12 @@ enum SpaceSwitcher {
         return unsafeBitCast(symbol, to: CopyDisplaySpacesFn.self)
     }()
 
-    // SLSCopyWindowsWithOptionsAndTags includes windows on inactive desktops and,
-    // with options 0x7, minimized windows. Core Graphics lists windows but does
-    // not expose their Space membership. Bit 11 excludes all-Spaces windows.
+    // SLSCopyWindowsWithOptionsAndTags lists one space's windows, which Core Graphics
+    // cannot: it lists windows but not their Space membership. Options 0x2 lists the
+    // windows the compositor draws on the space — on an inactive desktop as well as the
+    // one on screen — and 0x7 lists every window the space still holds, which the
+    // required-tag mask then narrows to a single state. Bit 11 excludes all-Spaces
+    // windows.
     private typealias CopyWindowsFn = @convention(c) (
         UInt32, UInt32, CFArray, UInt32, UnsafePointer<UInt64>, UnsafePointer<UInt64>
     ) -> Unmanaged<CFArray>?
@@ -55,12 +58,24 @@ enum SpaceSwitcher {
         dlsym($0, "SLSCopyWindowsWithOptionsAndTags").map { unsafeBitCast($0, to: CopyWindowsFn.self) }
     }
 
-    static func windows(on space: UInt64) -> [CGWindowID]? {
+    /// Tags the window server sets on a space's windows, measured on macOS 27 against
+    /// `kAXMinimizedAttribute` and `NSRunningApplication.isHidden`: a minimized window
+    /// carries `minimized`, and a window belonging to a hidden app carries `hidden` — as
+    /// does one the app ordered out itself, so only the owner tells those two apart.
+    enum WindowTag {
+        static let minimized: UInt64 = 1 << 60
+        static let hidden: UInt64 = 1 << 39
+    }
+
+    /// The windows drawn on a space, or — given a tag — the undrawn ones carrying it.
+    /// Nil when the window server did not answer. An empty array is an answer, and says
+    /// the space holds no such window.
+    static func windows(on space: UInt64, tagged tag: UInt64? = nil) -> [CGWindowID]? {
         guard let connection, let copyWindows else { return nil }
-        var required: UInt64 = 0
+        var required = tag ?? 0
         var excluded: UInt64 = 1 << 11
-        return copyWindows(connection, 0, [space] as CFArray, 0x7, &required, &excluded)?
-            .takeRetainedValue() as? [CGWindowID]
+        return copyWindows(connection, 0, [space] as CFArray, tag == nil ? 0x2 : 0x7,
+                           &required, &excluded)?.takeRetainedValue() as? [CGWindowID]
     }
 
     static func displays() -> [ManagedDisplay] {

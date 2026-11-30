@@ -110,12 +110,19 @@ final class DynamicSpacesHandler {
 private struct DesktopWindows {
     let known: Set<CGWindowID>
     let appWindows: Set<CGWindowID>
+    /// Windows of apps the user has hidden. The window server tags a window its own app
+    /// ordered out the same way it tags one hidden with the app, so the owner's state is
+    /// what separates a window the user can bring back from a background app's.
+    let hiddenAppWindows: Set<CGWindowID>
 
     init?(windowManagerPID: pid_t) {
         guard let all = CGWindowListCopyWindowInfo(.optionAll, kCGNullWindowID)
             as? [[String: Any]], !all.isEmpty else { return nil }
+        let hiddenApps = Set(NSWorkspace.shared.runningApplications
+            .filter(\.isHidden).map(\.processIdentifier))
         var known: Set<CGWindowID> = []
         var appWindows: Set<CGWindowID> = []
+        var hiddenAppWindows: Set<CGWindowID> = []
         let appLayers = 0...Int(CGWindowLevelForKey(.modalPanelWindow))
         for window in all {
             guard let id = window[kCGWindowNumber as String] as? CGWindowID,
@@ -124,17 +131,34 @@ private struct DesktopWindows {
             known.insert(id)
             // Mission Control creates its own layer-zero window on an empty
             // inactive desktop. Counting it would continually create new desktops.
-            if pid != windowManagerPID && appLayers.contains(layer) { appWindows.insert(id) }
+            guard pid != windowManagerPID, appLayers.contains(layer) else { continue }
+            appWindows.insert(id)
+            if hiddenApps.contains(pid) { hiddenAppWindows.insert(id) }
         }
         self.known = known
         self.appWindows = appWindows
+        self.hiddenAppWindows = hiddenAppWindows
+    }
+
+    /// What makes a desktop occupied: the windows Mission Control draws there, plus the
+    /// ones put away there that the user can bring back. The window server keeps a
+    /// window on its space after the app closes or hides it, so a desktop that draws
+    /// nothing still holds windows for as long as a background app that once had one
+    /// there keeps running. Nil when a query went unanswered — an unknown reading
+    /// rather than an empty desktop.
+    private func occupants(of space: UInt64) -> Set<CGWindowID>? {
+        guard let drawn = SpaceSwitcher.windows(on: space),
+              let minimized = SpaceSwitcher.windows(on: space, tagged: SpaceSwitcher.WindowTag.minimized),
+              let hidden = SpaceSwitcher.windows(on: space, tagged: SpaceSwitcher.WindowTag.hidden)
+        else { return nil }
+        return Set(drawn).union(minimized).union(hidden.filter(hiddenAppWindows.contains))
     }
 
     func occupancy(of display: ManagedDisplay) -> [UInt64: Bool] {
         var result: [UInt64: Bool] = [:]
         var members: [UInt64: Set<CGWindowID>] = [:]
         for (id, kind) in zip(display.spaceIDs, display.spaceTypes) where kind == 0 {
-            if let windows = SpaceSwitcher.windows(on: id) { members[id] = Set(windows) }
+            if let windows = occupants(of: id) { members[id] = windows }
         }
         // Some apps are assigned to All Desktops through the Dock. Only windows
         // common to every desktop are safe to disregard, and only after reading
