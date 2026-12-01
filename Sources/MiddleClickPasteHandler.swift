@@ -108,9 +108,16 @@ class MiddleClickPasteHandler {
            // window A → window B case. A cross-app target's activation races
            // the copy in a way the wait cannot attribute, and copy attempts
            // aimed at other apps' windows would clobber the clipboard on
-           // clicks that never paste; those fall back to the clipboard.
+           // clicks that never paste; those fall back to the clipboard. The
+           // source's own focused window is excluded for the same reason: a
+           // point in it is classifiable at tap time, so arriving here means
+           // it was classified and declined, and the deferred re-check asks
+           // the same question of the same focus and declines it again.
            let source = NSWorkspace.shared.frontmostApplication,
-           clickTarget(at: point)?.pid == source.processIdentifier {
+           let target = clickTarget(at: point),
+           target.pid == source.processIdentifier,
+           let focusedWindow = KeyboardUtils.focusedWindowID(pid: source.processIdentifier),
+           target.windowID != focusedWindow {
             copyLatch = startCopyLatch(generation: generation)
         }
         deferredPaste(

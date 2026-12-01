@@ -7,7 +7,7 @@
     <title>SuperOpt · GNOME-style shortcuts and features for macOS</title>
     <link rel="icon" type="image/png" href="favicon.png">
     <meta name="description"
-      content="A tiny macOS menu bar app that repurposes the Option key for Mission Control and adds a hot corner, Dock shortcuts, and GNOME-style keyboard shortcuts.">
+      content="A tiny macOS menu bar app that turns the Option key into a Mission Control shortcut and adds a hot corner, Dock shortcuts, and GNOME-style keyboard shortcuts.">
     <link rel="stylesheet" href="https://logonoff.co/shalecss/build/shale.css">
     <style>
       #main,
@@ -150,7 +150,7 @@
             <p class="shale-v1-p">Quickly move the pointer to the top-left corner of any screen to open Mission Control,
               complete with a GNOME-style ripple animation.</p>
             <h3 class="shale-v1-h3">Close windows in Mission Control</h3>
-            <p class="shale-v1-p">Hold the pointer over a window thumbnail to reveal a close button,
+            <p class="shale-v1-p">Hold the pointer over any window to reveal a close button,
               just as in the GNOME Activities overview.</p>
           </div>
         </div>
@@ -177,11 +177,11 @@
             </video>
           </div>
           <div class="feature-slide-text">
-            <h3 class="shale-v1-h3">Green button fills the desktop</h3>
-            <p class="shale-v1-p">The green button expands the window to fill the desktop instead of entering
+            <h3 class="shale-v1-h3">Green button fills the screen</h3>
+            <p class="shale-v1-p">The green button expands the window to fill the screen instead of entering
               full screen. Click it again to return to the previous size.</p>
             <h3 class="shale-v1-h3">Dark menu bar</h3>
-            <p class="shale-v1-p">When a window fills the desktop, a black bar appears behind the transparent menu bar,
+            <p class="shale-v1-p">When a window fills the screen, a black bar appears behind the transparent menu bar,
               keeping the menu bar readable.</p>
           </div>
         </div>
@@ -195,7 +195,8 @@
           </div>
           <div class="feature-slide-text">
             <h3 class="shale-v1-h3">Caps Lock indicator</h3>
-            <p class="shale-v1-p">An indicator appears centered near the bottom of the screen whenever you turn Caps Lock on or off.</p>
+            <p class="shale-v1-p">An onscreen indicator appears near the bottom of the screen whenever you turn
+              Caps Lock on or off.</p>
           </div>
         </div>
 
@@ -208,14 +209,14 @@
           </div>
           <div class="feature-slide-text">
             <h3 class="shale-v1-h3">Scroll to switch spaces</h3>
-            <p class="shale-v1-p">Scroll over the Apple menu to move that display to the next or previous space, just
-              as scrolling over the GNOME top bar switches workspaces.</p>
+            <p class="shale-v1-p">Scroll over a display’s Apple menu to move that display to the next or previous space,
+              just as scrolling over the GNOME top bar switches workspaces.</p>
             <h3 class="shale-v1-h3">Dynamic Spaces</h3>
-            <p class="shale-v1-p">While you&rsquo;re in Mission Control, SuperOpt keeps one desktop empty and removes other
+            <p class="shale-v1-p">While you’re in Mission Control, SuperOpt keeps one desktop empty and removes other
               empty desktops.</p>
             <h3 class="shale-v1-h3">Space indicator</h3>
-            <p class="shale-v1-p">A row of dots shows which space you&rsquo;re viewing whenever a display switches
-              spaces&mdash;whether you switch with the keyboard, Mission Control, a swipe, or a scroll over the Apple menu.</p>
+            <p class="shale-v1-p">A row of dots shows which space you’re viewing whenever a display switches
+              spaces—whether you switch with the keyboard, Mission Control, a swipe, or a scroll over the Apple menu.</p>
           </div>
         </div>
 
@@ -228,32 +229,35 @@
 
         <div class="shale-v1-flex-space-between">
           <div class="shale-v1-flex-third shale-v1-card feature-card">
-            <h3 class="shale-v1-h3">Press <kbd class="shale-v1-code">&#x2325;</kbd></h3>
+            <h3 class="shale-v1-h3">Press <kbd class="shale-v1-code">⌥</kbd></h3>
             <p class="shale-v1-p">Press the Option key to open or close Mission Control.</p>
           </div>
           <div class="shale-v1-flex-third shale-v1-card feature-card">
-            <h3 class="shale-v1-h3">Press <kbd class="shale-v1-code">&#x2325;</kbd> twice</h3>
-            <p class="shale-v1-p">Press Option twice to show or hide the Apps view in Spotlight.</p>
+            <h3 class="shale-v1-h3">Press <kbd class="shale-v1-code">⌥</kbd> twice</h3>
+            <p class="shale-v1-p">Press the Option key twice to show or hide the Apps view in Spotlight.</p>
+          </div>
+          <div class="shale-v1-flex-third shale-v1-card feature-card">
+            <h3 class="shale-v1-h3">Press <kbd class="shale-v1-code">⌥A</kbd></h3>
+            <p class="shale-v1-p">Press Option-A to show or hide the Apps view in Spotlight.</p>
           </div>
           <div class="shale-v1-flex-third shale-v1-card feature-card">
             <h3 class="shale-v1-h3">Press
-              <kbd class="shale-v1-code">&#x2325;1</kbd> through <kbd class="shale-v1-code">&#x2325;9</kbd>
+              <kbd class="shale-v1-code">⌥1</kbd> through <kbd class="shale-v1-code">⌥9</kbd>
             </h3>
-            <p class="shale-v1-p">Open apps in the Dock by number. You can choose which number opens the Finder.</p>
+            <p class="shale-v1-p">Open the app at that position in the Dock. You can choose which number opens the Finder.</p>
           </div>
           <div class="shale-v1-flex-third shale-v1-card feature-card">
             <h3 class="shale-v1-h3">Type to search in Mission Control</h3>
             <p class="shale-v1-p">
-              Start typing, as you would in the GNOME Activities overview, and Mission Control closes,
-              handing what you typed to Spotlight. You can choose where the search opens: Spotlight or
-              Apps.
+              Start typing, as you would in the GNOME Activities overview. Mission Control closes, and what
+              you typed appears in Spotlight. Choose whether typing opens Spotlight search or the Apps view.
             </p>
           </div>
           <div class="shale-v1-flex-third shale-v1-card feature-card">
             <h3 class="shale-v1-h3">Window tiling</h3>
             <p class="shale-v1-p">
               Press Option-Left Arrow or Option-Right Arrow to tile a window to the left or right
-              half of the screen, Option-Up Arrow to fill the desktop, or Option-Down Arrow to return to
+              half of the screen, Option-Up Arrow to fill the screen, or Option-Down Arrow to return to
               the previous size.
             </p>
           </div>
@@ -283,26 +287,26 @@
           <div class="shale-v1-flex-third shale-v1-card feature-card">
             <h3 class="shale-v1-h3">Middle-click paste</h3>
             <p class="shale-v1-p">
-              Middle-click in a text field to paste where you click. If text is
-              selected, the selection is pasted&mdash;like the X11 primary selection&mdash;instead of the
-              contents of the Clipboard.
-              Middle-click an app icon in the Dock to open a new window (or to open the app if it isn&rsquo;t already open). Middle clicks everywhere else pass through
-              unchanged, preserving each app&rsquo;s built-in behavior, such as opening links in a new tab in browsers.
+              Middle-click in a text field to paste where you click. If text is selected, the selection
+              is pasted—like the X11 primary selection—instead of the contents of the Clipboard.
+              Middle-click an app icon in the Dock to open a new window, or to open the app if it
+              isn’t already running. Everywhere else, a middle click behaves as it normally does, so
+              links still open in a new tab in your browser.
             </p>
           </div>
           <div class="shale-v1-flex-third shale-v1-card feature-card">
             <h3 class="shale-v1-h3">Click-through focus</h3>
             <p class="shale-v1-p">
-              One click in an inactive window both brings it to the front and passes through to
-              what&rsquo;s under the pointer, so pausing a video in an inactive window no longer takes two
-              clicks. It works across apps and between windows of the same app.
+              One click in an inactive window both brings it to the front and reaches what’s under
+              the pointer, so pausing a video no longer takes two clicks. It works across apps and
+              between windows of the same app.
             </p>
           </div>
           <div class="shale-v1-flex-third shale-v1-card feature-card">
             <h3 class="shale-v1-h3">Scroll to zoom in browsers</h3>
             <p class="shale-v1-p">
-              Control-scroll in a browser to zoom in and out, with either
-              natural or traditional scrolling.
+              Control-scroll in a browser to zoom in and out, with a choice of Natural or
+              Traditional scroll direction.
             </p>
           </div>
         </div>
@@ -317,30 +321,30 @@
           <div class="shale-v1-flex-third shale-v1-card feature-card">
             <h3 class="shale-v1-h3">Available in 11 languages</h3>
             <p class="shale-v1-p">
-              English, Arabic, Chinese (Simplified), French, German, Italian,
+              English, Arabic, Simplified Chinese, French, German, Italian,
               Japanese, Korean, Portuguese (Brazil), Russian, and Spanish.
             </p>
           </div>
           <div class="shale-v1-flex-third shale-v1-card feature-card">
             <h3 class="shale-v1-h3">Fine-grained control</h3>
             <p class="shale-v1-p">
-              Every feature can be turned on or off in SuperOpt settings, down to
-              individual keyboard shortcuts.
+              Most features are off by default. Turn on the ones you want in SuperOpt settings,
+              down to individual keyboard shortcuts.
             </p>
           </div>
           <div class="shale-v1-flex-third shale-v1-card feature-card">
             <h3 class="shale-v1-h3">Excluded Apps</h3>
             <p class="shale-v1-p">
-              Add the apps you want left alone. While you&rsquo;re using one of them, every feature is
-              off and the menu bar icon dims, so the app behaves exactly as it would without
-              SuperOpt.
+              Add the apps you want left alone. While you’re using one of them, every SuperOpt
+              feature is off and its menu bar icon dims, so the app behaves exactly as it would
+              without SuperOpt.
             </p>
           </div>
           <div class="shale-v1-flex-third shale-v1-card feature-card">
             <h3 class="shale-v1-h3">Fully offline and open source</h3>
             <p class="shale-v1-p">
-              No telemetry, no network requests, no data collection. Everything runs locally on your Mac.
-              The full source code is on
+              SuperOpt never connects to the internet and never collects data about you.
+              Everything happens on your Mac, and the full source code is on
               <a href="https://github.com/logonoff/superopt" target="_blank" rel="noopener"
                 class="shale-v1-link">GitHub</a>.
             </p>
@@ -388,10 +392,11 @@
           <p class="shale-v1-p">
             Or download the latest release directly from
             <a href="https://github.com/logonoff/superopt/releases/latest" target="_blank" rel="noopener"
-              class="shale-v1-link">GitHub Releases</a>, then open the app. Builds are self-signed but not
-            notarized. macOS may block the app the first time you open it. If it does, open System Settings, click Privacy &amp;
-            Security, scroll down, and click Open Anyway. Alternatively, remove the quarantine attribute with
-            <code class="shale-v1-code snippet">xattr -dr com.apple.quarantine /Applications/SuperOpt.app</code>.
+              class="shale-v1-link">GitHub Releases</a>, then open the app. SuperOpt is self-signed but not
+            notarized, so macOS may block it the first time you open it. If that happens, open System Settings, click
+            Privacy &amp; Security in the sidebar, scroll down, and then click Open Anyway. You can also remove the
+            quarantine attribute yourself with
+            <code class="shale-v1-code snippet">xattr -rd com.apple.quarantine /Applications/SuperOpt.app</code>.
           </p>
         </div>
 
@@ -399,14 +404,16 @@
           <div class="shale-v1-flex-half shale-v1-card feature-card shale-v1-note-info">
             <strong>Permissions</strong>
             <p class="shale-v1-note-text">
-              SuperOpt requires the <strong>Device Control and Data Access</strong> permission and the
-              <strong>Input Monitoring</strong> permission in Privacy &amp; Security settings. The app asks for these permissions the first time you open it.
+              SuperOpt needs two permissions in Privacy &amp; Security settings:
+              <strong>Device Control and Data Access</strong>, and <strong>Input Monitoring</strong>.
+              It asks for both the first time you open it.
             </p>
           </div>
           <div class="shale-v1-flex-half shale-v1-card feature-card shale-v1-note-warn">
             <strong>Warning</strong>
             <p class="shale-v1-note-text">
-              This project was largely generated by AI, and the code has not been thoroughly vetted by a human. Use at your own risk.
+              Much of this code was written with AI assistance and hasn’t been thoroughly reviewed.
+              Use at your own risk.
             </p>
           </div>
         </div>
@@ -415,14 +422,14 @@
         </div>
         <p class="shale-v1-p">
           Every release carries a <a href="https://github.com/logonoff/superopt/attestations" target="_blank"
-            rel="noopener" class="shale-v1-link">GitHub artifact attestation</a> that links the build to its source commit
-          and workflow
-          run, confirming that the binary was built from the published source code and hasn&rsquo;t been tampered with. Verify
-          with <code class="shale-v1-code snippet">gh attestation verify SuperOpt.zip --repo logonoff/superopt</code>.
+            rel="noopener" class="shale-v1-link">GitHub build provenance attestation</a> that links the build to its source
+          commit and workflow run, confirming that the binary was built from the published source code and hasn’t been
+          tampered with since. Verify it with
+          <code class="shale-v1-code snippet">gh attestation verify SuperOpt.zip --repo logonoff/superopt</code>.
           <br><br>
           <a href="https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases"
             target="_blank" rel="noopener" class="shale-v1-link">Releases are immutable</a>. The Homebrew cask pins a
-          SHA-256 hash, and all commits to main are GPG-signed.
+          SHA-256 hash, and all commits to the main branch are GPG-signed.
           <br><br>
           The code-signing <a href="codesign.pem" class="shale-v1-link" target="_blank" rel="noopener" download>public
             key</a> is also available.
@@ -434,9 +441,9 @@
           <h2 class="shale-v1-h2">Shortcut remapping</h2>
         </div>
         <p class="shale-v1-p">
-          SuperOpt maps Linux keyboard shortcuts to their Mac equivalents&mdash;copy, cut, paste, and undo
-          (Control-C, Control-X, Control-V, and Control-Z)&mdash;plus shortcuts for browsers, terminals, code
-          editors, the Finder, and more.
+          SuperOpt maps Linux keyboard shortcuts to their macOS equivalents—copy, cut, paste, and undo
+          (Control-C, Control-X, Control-V, and Control-Z)—plus shortcuts for browsers, terminal
+          apps, code editors, the Finder, and more.
         </p>
 
         <div class="shale-v1-card" style="padding: 0">
@@ -446,8 +453,8 @@
               <thead class="shale-v1-thead">
                 <tr class="shale-v1-tr">
                   <th class="shale-v1-th">Action</th>
-                  <th class="shale-v1-th">Linux/GNOME</th>
-                  <th class="shale-v1-th">macOS (remapped)</th>
+                  <th class="shale-v1-th">Linux shortcut</th>
+                  <th class="shale-v1-th">macOS equivalent</th>
                 </tr>
               </thead>
               <tbody class="shale-v1-tbody">
@@ -528,8 +535,8 @@
               <thead class="shale-v1-thead">
                 <tr class="shale-v1-tr">
                   <th class="shale-v1-th">Action</th>
-                  <th class="shale-v1-th">Linux/GNOME</th>
-                  <th class="shale-v1-th">macOS (remapped)</th>
+                  <th class="shale-v1-th">Linux shortcut</th>
+                  <th class="shale-v1-th">macOS equivalent</th>
                 </tr>
               </thead>
               <tbody class="shale-v1-tbody">
@@ -565,8 +572,8 @@
               <thead class="shale-v1-thead">
                 <tr class="shale-v1-tr">
                   <th class="shale-v1-th">Action</th>
-                  <th class="shale-v1-th">Linux/GNOME</th>
-                  <th class="shale-v1-th">macOS (remapped)</th>
+                  <th class="shale-v1-th">Linux shortcut</th>
+                  <th class="shale-v1-th">macOS equivalent</th>
                 </tr>
               </thead>
               <tbody class="shale-v1-tbody">
@@ -602,8 +609,8 @@
               <thead class="shale-v1-thead">
                 <tr class="shale-v1-tr">
                   <th class="shale-v1-th">Action</th>
-                  <th class="shale-v1-th">Linux/GNOME</th>
-                  <th class="shale-v1-th">macOS (remapped)</th>
+                  <th class="shale-v1-th">Linux shortcut</th>
+                  <th class="shale-v1-th">macOS equivalent</th>
                 </tr>
               </thead>
               <tbody class="shale-v1-tbody">
@@ -623,12 +630,12 @@
                   <td class="shale-v1-td"><kbd class="shale-v1-code">⌘U</kbd></td>
                 </tr>
                 <tr class="shale-v1-tr">
-                  <td class="shale-v1-td">Delete Word</td>
+                  <td class="shale-v1-td">Delete Word Left</td>
                   <td class="shale-v1-td"><kbd class="shale-v1-code">⌃⌫</kbd></td>
                   <td class="shale-v1-td"><kbd class="shale-v1-code">⌥⌫</kbd></td>
                 </tr>
                 <tr class="shale-v1-tr">
-                  <td class="shale-v1-td">Forward Delete Word</td>
+                  <td class="shale-v1-td">Delete Word Right</td>
                   <td class="shale-v1-td"><kbd class="shale-v1-code">⌃⌦</kbd></td>
                   <td class="shale-v1-td"><kbd class="shale-v1-code">⌥⌦</kbd></td>
                 </tr>
@@ -653,14 +660,14 @@
                   <td class="shale-v1-td"><kbd class="shale-v1-code">⌥⇧→</kbd></td>
                 </tr>
                 <tr class="shale-v1-tr">
-                  <td class="shale-v1-td">Extend Selection Down</td>
-                  <td class="shale-v1-td"><kbd class="shale-v1-code">⌃⇧↓</kbd></td>
-                  <td class="shale-v1-td"><kbd class="shale-v1-code">⇧↓</kbd></td>
-                </tr>
-                <tr class="shale-v1-tr">
                   <td class="shale-v1-td">Extend Selection Up</td>
                   <td class="shale-v1-td"><kbd class="shale-v1-code">⌃⇧↑</kbd></td>
                   <td class="shale-v1-td"><kbd class="shale-v1-code">⇧↑</kbd></td>
+                </tr>
+                <tr class="shale-v1-tr">
+                  <td class="shale-v1-td">Extend Selection Down</td>
+                  <td class="shale-v1-td"><kbd class="shale-v1-code">⌃⇧↓</kbd></td>
+                  <td class="shale-v1-td"><kbd class="shale-v1-code">⇧↓</kbd></td>
                 </tr>
               </tbody>
             </table>
@@ -674,8 +681,8 @@
               <thead class="shale-v1-thead">
                 <tr class="shale-v1-tr">
                   <th class="shale-v1-th">Action</th>
-                  <th class="shale-v1-th">Linux/GNOME</th>
-                  <th class="shale-v1-th">macOS (remapped)</th>
+                  <th class="shale-v1-th">Linux shortcut</th>
+                  <th class="shale-v1-th">macOS equivalent</th>
                 </tr>
               </thead>
               <tbody class="shale-v1-tbody">
@@ -706,8 +713,8 @@
               <thead class="shale-v1-thead">
                 <tr class="shale-v1-tr">
                   <th class="shale-v1-th">Action</th>
-                  <th class="shale-v1-th">Linux/GNOME</th>
-                  <th class="shale-v1-th">macOS (remapped)</th>
+                  <th class="shale-v1-th">Linux shortcut</th>
+                  <th class="shale-v1-th">macOS equivalent</th>
                 </tr>
               </thead>
               <tbody class="shale-v1-tbody">
@@ -743,8 +750,8 @@
               <thead class="shale-v1-thead">
                 <tr class="shale-v1-tr">
                   <th class="shale-v1-th">Action</th>
-                  <th class="shale-v1-th">Linux/GNOME</th>
-                  <th class="shale-v1-th">macOS (remapped)</th>
+                  <th class="shale-v1-th">Linux shortcut</th>
+                  <th class="shale-v1-th">macOS equivalent</th>
                 </tr>
               </thead>
               <tbody class="shale-v1-tbody">
@@ -810,8 +817,8 @@
               <thead class="shale-v1-thead">
                 <tr class="shale-v1-tr">
                   <th class="shale-v1-th">Action</th>
-                  <th class="shale-v1-th">Linux/GNOME</th>
-                  <th class="shale-v1-th">macOS (remapped)</th>
+                  <th class="shale-v1-th">Linux shortcut</th>
+                  <th class="shale-v1-th">macOS equivalent</th>
                 </tr>
               </thead>
               <tbody class="shale-v1-tbody">
@@ -852,8 +859,8 @@
               <thead class="shale-v1-thead">
                 <tr class="shale-v1-tr">
                   <th class="shale-v1-th">Action</th>
-                  <th class="shale-v1-th">Linux/GNOME</th>
-                  <th class="shale-v1-th">macOS (remapped)</th>
+                  <th class="shale-v1-th">Linux shortcut</th>
+                  <th class="shale-v1-th">macOS equivalent</th>
                 </tr>
               </thead>
               <tbody class="shale-v1-tbody">

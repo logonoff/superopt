@@ -35,8 +35,10 @@ func eventTapCallback(
 
 /// The Caps Lock OSD's status strings, localized once.
 private enum CapsLockOSDText {
-    static let turnedOn = NSLocalizedString("Caps Lock On", comment: "OSD text when Caps Lock is turned on")
-    static let turnedOff = NSLocalizedString("Caps Lock Off", comment: "OSD text when Caps Lock is turned off")
+    static let turnedOn = NSLocalizedString("Caps Lock On",
+                                             comment: "Text shown on screen when Caps Lock is turned on")
+    static let turnedOff = NSLocalizedString("Caps Lock Off",
+                                              comment: "Text shown on screen when Caps Lock is turned off")
 }
 
 @MainActor
@@ -548,7 +550,7 @@ extension AppDelegate {
         }
 
         let menu = NSMenu()
-        let settingsTitle = NSLocalizedString("Settings…", comment: "Menu item to open settings window")
+        let settingsTitle = NSLocalizedString("Settings…", comment: "Menu item to open the settings window")
         menu.addItem(NSMenuItem(title: settingsTitle, action: #selector(openSettings), keyEquivalent: ","))
 
         let permTitle = NSLocalizedString(
@@ -562,7 +564,7 @@ extension AppDelegate {
         launchMenuItem = item
         menu.addItem(item)
 
-        let aboutTitle = NSLocalizedString("About SuperOpt", comment: "Menu item to show about panel")
+        let aboutTitle = NSLocalizedString("About SuperOpt", comment: "Menu item to show the About panel")
         menu.addItem(NSMenuItem(title: aboutTitle, action: #selector(showAbout), keyEquivalent: ""))
         menu.addItem(NSMenuItem.separator())
 
@@ -618,10 +620,11 @@ extension AppDelegate {
                 "Can’t Update Login Item", comment: "Alert title when login item registration fails")
             alert.informativeText = NSLocalizedString(
                 "You can manage login items in Login Items & Extensions settings.",
-                comment: "Alert body directing user to login items settings")
+                comment: "Alert body directing the user to Login Items & Extensions settings")
             alert.alertStyle = .warning
             let openTitle = NSLocalizedString(
-                "Open Login Items & Extensions settings", comment: "Button to open login items settings")
+                "Open Login Items & Extensions Settings",
+                comment: "Button that opens the Login Items & Extensions pane of System Settings")
             alert.addButton(withTitle: openTitle)
             alert.addButton(withTitle: NSLocalizedString("Cancel", comment: "Cancel button"))
             if alert.runModal() == .alertFirstButtonReturn {

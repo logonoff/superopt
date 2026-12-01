@@ -41,6 +41,13 @@ final class MissionControlMonitor {
     private static var searchInterval: TimeInterval { DisplayRefreshRate.frameInterval }
     /// How long to keep polling after a trigger before giving up on Mission Control.
     private static let graceWindow: TimeInterval = 2.0
+    /// How long to keep polling after a trigger raised while Mission Control is
+    /// already up. All that is outstanding there is the close, which animates in
+    /// ~320 ms, and every tick of the frame-rate poll costs the event tap's own
+    /// thread a window list walk and a window server round trip per window — so
+    /// a click that leaves Mission Control up, a close button or the spaces bar,
+    /// gets a window of its own rather than the one an appearance needs.
+    private static let closeWindow: TimeInterval = 0.5
 
     /// True while a trigger is outstanding and Mission Control has yet to be
     /// seen arriving or leaving — the key toggles, so a trigger may be a
@@ -85,7 +92,8 @@ final class MissionControlMonitor {
     func noteTrigger() {
         guard enabled else { return }
         triggerOutstanding = true
-        graceDeadline = ProcessInfo.processInfo.systemUptime + Self.graceWindow
+        let window = isActive ? Self.closeWindow : Self.graceWindow
+        graceDeadline = ProcessInfo.processInfo.systemUptime + window
         lastCheck = 0 // look on the very next tick rather than waiting out the throttle
         setTimer(Self.searchInterval)
     }
@@ -112,8 +120,9 @@ final class MissionControlMonitor {
                 triggerOutstanding = false
             } else if triggerOutstanding,
                       ProcessInfo.processInfo.systemUptime > graceDeadline {
-                // A trigger that neither arrived nor left by the end of its
-                // grace window never will (a modified Escape, an autorepeat)
+                // A trigger raised on an already-open Mission Control that has
+                // not closed it by the end of `closeWindow` never will (a
+                // modified Escape, an autorepeat, a click on the spaces bar)
                 // — expire it, or the frame-rate poll never demotes.
                 triggerOutstanding = false
             }

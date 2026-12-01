@@ -1,25 +1,28 @@
 /* No comment provided by engineer. */
-"A black bar appears behind the menu bar when a window fills the desktop." = "A black bar appears behind the menu bar when a window fills the desktop.";
+"A black bar appears behind the menu bar when a window fills the screen." = "A black bar appears behind the menu bar when a window fills the screen.";
+
+/* No comment provided by engineer. */
+"A close button appears on the window under the pointer in Mission Control." = "A close button appears on the window under the pointer in Mission Control.";
 
 /* No comment provided by engineer. */
 "A middle click pastes the selected text, or the contents of the Clipboard if nothing is selected. Middle-clicking an app icon in the Dock opens a new window." = "A middle click pastes the selected text, or the contents of the Clipboard if nothing is selected. Middle-clicking an app icon in the Dock opens a new window.";
 
-/* Menu item to show about panel */
+/* Menu item to show the About panel */
 "About SuperOpt" = "About SuperOpt";
 
-/* Category hint */
+/* Tooltip for a shortcut category */
 "Active only in browsers" = "Active only in browsers";
 
-/* Category hint */
+/* Tooltip for a shortcut category */
 "Active only in code editors" = "Active only in code editors";
 
-/* Category hint */
+/* Tooltip for a shortcut category */
 "Active only in terminal apps" = "Active only in terminal apps";
 
-/* Category hint */
+/* Tooltip for a shortcut category */
 "Active only in the Finder" = "Active only in the Finder";
 
-/* No comment provided by engineer. */
+/* Shortcut name: return the zoom level to 100% */
 "Actual Size" = "Actual Size";
 
 /* Open panel button for adding an app */
@@ -28,10 +31,10 @@
 /* Add button tooltip */
 "Add an app" = "Add an app";
 
-/* No comment provided by engineer. */
+/* Shortcut name: bookmark the current webpage */
 "Add Bookmark" = "Add Bookmark";
 
-/* No comment provided by engineer. */
+/* Shortcut name: turn the selected text into a link */
 "Add Link" = "Add Link";
 
 /* No comment provided by engineer. */
@@ -43,7 +46,7 @@
 /* No comment provided by engineer. */
 "Apps" = "Apps";
 
-/* No comment provided by engineer. */
+/* Shortcut name: make the selected text bold */
 "Bold" = "Bold";
 
 /* Shortcut category */
@@ -58,13 +61,13 @@
 /* No comment provided by engineer. */
 "Caps Lock indicator" = "Caps Lock indicator";
 
-/* OSD text when Caps Lock is turned off */
+/* Text shown on screen when Caps Lock is turned off */
 "Caps Lock Off" = "Caps Lock Off";
 
-/* OSD text when Caps Lock is turned on */
+/* Text shown on screen when Caps Lock is turned on */
 "Caps Lock On" = "Caps Lock On";
 
-/* No comment provided by engineer. */
+/* Shortcut name: clear the browsing history and other site data */
 "Clear Browsing Data" = "Clear Browsing Data";
 
 /* No comment provided by engineer. */
@@ -74,15 +77,12 @@
 "Clicking an inactive window brings it to the front and passes the click through to the item under the pointer." = "Clicking an inactive window brings it to the front and passes the click through to the item under the pointer.";
 
 /* No comment provided by engineer. */
-"Clicking the green button expands the window to fill the desktop instead of entering full screen." = "Clicking the green button expands the window to fill the desktop instead of entering full screen.";
+"Clicking the green button expands the window to fill the screen instead of entering full screen." = "Clicking the green button expands the window to fill the screen instead of entering full screen.";
 
-/* No comment provided by engineer. */
-"Close buttons appear on windows in Mission Control." = "Close buttons appear on windows in Mission Control.";
-
-/* No comment provided by engineer. */
+/* Shortcut name: close the current tab */
 "Close Tab" = "Close Tab";
 
-/* No comment provided by engineer. */
+/* Shortcut name: close the current window */
 "Close Window" = "Close Window";
 
 /* No comment provided by engineer. */
@@ -91,13 +91,13 @@
 /* Shortcut category */
 "Code Editors" = "Code Editors";
 
-/* No comment provided by engineer. */
+/* Shortcut name: open the code editor's command palette */
 "Command Palette" = "Command Palette";
 
-/* No comment provided by engineer. */
+/* Shortcut name: comment out the selected lines of code, or uncomment them */
 "Comment or Uncomment" = "Comment or Uncomment";
 
-/* No comment provided by engineer. */
+/* Shortcut name: confirm a dialog or submit a form */
 "Confirm" = "Confirm";
 
 /* Button to retry after granting permissions */
@@ -106,13 +106,13 @@
 /* No comment provided by engineer. */
 "Control-scroll zooms in and out." = "Control-scroll zooms in and out.";
 
-/* No comment provided by engineer. */
+/* Shortcut name: copy the selection */
 "Copy" = "Copy";
 
-/* Category hint */
+/* Tooltip for a shortcut category */
 "Copy, Paste, Undo, Find, and other essentials" = "Copy, Paste, Undo, Find, and other essentials";
 
-/* No comment provided by engineer. */
+/* Shortcut name: cut the selection */
 "Cut" = "Cut";
 
 /* No comment provided by engineer. */
@@ -124,11 +124,14 @@
 /* No comment provided by engineer. */
 "Dark menu bar" = "Dark menu bar";
 
-/* No comment provided by engineer. */
+/* Shortcut name: delete the line the insertion point is on */
 "Delete Line" = "Delete Line";
 
-/* No comment provided by engineer. */
-"Delete Word" = "Delete Word";
+/* Shortcut name: delete the word before the insertion point */
+"Delete Word Left" = "Delete Word Left";
+
+/* Shortcut name: delete the word after the insertion point */
+"Delete Word Right" = "Delete Word Right";
 
 /* Settings pane title */
 "Desktop" = "Desktop";
@@ -136,43 +139,43 @@
 /* No comment provided by engineer. */
 "Detect integrated terminals in code editors" = "Detect integrated terminals in code editors";
 
-/* No comment provided by engineer. */
+/* Shortcut name: open the browser's developer tools */
 "Developer Tools" = "Developer Tools";
 
 /* Permission name */
 "Device Control and Data Access" = "Device Control and Data Access";
 
-/* No comment provided by engineer. */
+/* Shortcut name: duplicate the current line or selection */
 "Duplicate" = "Duplicate";
 
 /* No comment provided by engineer. */
 "Dynamic Spaces" = "Dynamic Spaces";
 
-/* No comment provided by engineer. */
+/* Shortcut name: put the window into full screen */
 "Enter Full Screen" = "Enter Full Screen";
 
 /* Settings pane title */
 "Excluded Apps" = "Excluded Apps";
 
-/* No comment provided by engineer. */
+/* Shortcut name: extend the selection one line down */
 "Extend Selection Down" = "Extend Selection Down";
 
-/* No comment provided by engineer. */
+/* Shortcut name: extend the selection one line up */
 "Extend Selection Up" = "Extend Selection Up";
 
 /* Shortcut category */
 "File" = "File";
 
-/* No comment provided by engineer. */
+/* Shortcut name: open the find field */
 "Find" = "Find";
 
-/* No comment provided by engineer. */
+/* Shortcut name: open find and replace */
 "Find and Replace" = "Find and Replace";
 
-/* No comment provided by engineer. */
+/* Shortcut name: go to the next search result */
 "Find Next" = "Find Next";
 
-/* No comment provided by engineer. */
+/* Shortcut name: go to the previous search result */
 "Find Previous" = "Find Previous";
 
 /* Shortcut category */
@@ -181,23 +184,20 @@
 /* No comment provided by engineer. */
 "Finder position" = "Finder position";
 
-/* No comment provided by engineer. */
+/* Shortcut name: move keyboard focus to the browser's address bar */
 "Focus Address Bar" = "Focus Address Bar";
-
-/* No comment provided by engineer. */
-"Forward Delete Word" = "Forward Delete Word";
 
 /* Shortcut category */
 "General" = "General";
 
-/* No comment provided by engineer. */
+/* Shortcut name: open the Finder info window for the selection */
 "Get Info" = "Get Info";
 
 /* About panel link text */
 "GitHub" = "GitHub";
 
 /* No comment provided by engineer. */
-"Green button fills the desktop" = "Green button fills the desktop";
+"Green button fills the screen" = "Green button fills the screen";
 
 /* No comment provided by engineer. */
 "Home and End" = "Home and End";
@@ -205,7 +205,7 @@
 /* No comment provided by engineer. */
 "Hot corner" = "Hot corner";
 
-/* No comment provided by engineer. */
+/* Shortcut name: indent the selected lines */
 "Indent" = "Indent";
 
 /* Settings pane title */
@@ -214,20 +214,20 @@
 /* Permission name */
 "Input Monitoring" = "Input Monitoring";
 
-/* No comment provided by engineer. */
+/* Shortcut name: insert a blank line above the current one */
 "Insert Line Above" = "Insert Line Above";
 
-/* No comment provided by engineer. */
+/* Shortcut name: make the selected text italic */
 "Italic" = "Italic";
 
 /* Settings pane title */
 "Keyboard" = "Keyboard";
 
-/* No comment provided by engineer. */
+/* Shortcut name: lock the screen */
 "Lock Screen" = "Lock Screen";
 
 /* No comment provided by engineer. */
-"Maps Linux keyboard shortcuts to their Mac equivalents." = "Maps Linux keyboard shortcuts to their Mac equivalents.";
+"Maps Linux keyboard shortcuts to their macOS equivalents." = "Maps Linux keyboard shortcuts to their macOS equivalents.";
 
 /* No comment provided by engineer. */
 "Menu Bar" = "Menu Bar";
@@ -244,40 +244,37 @@
 /* No comment provided by engineer. */
 "Mouse" = "Mouse";
 
-/* No comment provided by engineer. */
+/* Shortcut name: move the current line down one line */
 "Move Line Down" = "Move Line Down";
 
-/* No comment provided by engineer. */
+/* Shortcut name: move the current line up one line */
 "Move Line Up" = "Move Line Up";
 
-/* No comment provided by engineer. */
+/* Shortcut name: move the selected items to the Trash */
 "Move to Trash" = "Move to Trash";
 
-/* No comment provided by engineer. */
+/* Shortcut name: move the insertion point one word to the left */
 "Move Word Left" = "Move Word Left";
 
-/* No comment provided by engineer. */
+/* Shortcut name: move the insertion point one word to the right */
 "Move Word Right" = "Move Word Right";
 
-/* No comment provided by engineer. */
-"Moving the pointer to the top-left corner of any screen opens Mission Control." = "Moving the pointer to the top-left corner of any screen opens Mission Control.";
-
-/* No comment provided by engineer. */
+/* Scroll direction option, as in Trackpad settings */
 "Natural" = "Natural";
 
-/* No comment provided by engineer. */
+/* Shortcut name: create a new document */
 "New" = "New";
 
-/* No comment provided by engineer. */
+/* Shortcut name: open a new private browsing window */
 "New Private Window" = "New Private Window";
 
-/* No comment provided by engineer. */
+/* Shortcut name: open a new tab */
 "New Tab" = "New Tab";
 
-/* No comment provided by engineer. */
+/* Shortcut name: open a new window */
 "New Window" = "New Window";
 
-/* Category hint */
+/* Tooltip for a shortcut category */
 "New, Save, Print, and Quit" = "New, Save, Print, and Quit";
 
 /* Shown in place of an empty list of apps */
@@ -289,17 +286,17 @@
 /* Menu item for starting the app at login */
 "Open at Login" = "Open at Login";
 
-/* Button to open Accessibility settings */
-"Open Device Control and Data Access settings" = "Open Device Control and Data Access settings";
+/* Button that opens the Device Control and Data Access pane of Privacy & Security settings */
+"Open Device Control and Data Access Settings" = "Open Device Control and Data Access Settings";
 
-/* Button to open Input Monitoring settings */
-"Open Input Monitoring settings" = "Open Input Monitoring settings";
+/* Button that opens the Input Monitoring pane of Privacy & Security settings */
+"Open Input Monitoring Settings" = "Open Input Monitoring Settings";
 
-/* Button to open login items settings */
-"Open Login Items & Extensions settings" = "Open Login Items & Extensions settings";
+/* Button that opens the Login Items & Extensions pane of System Settings */
+"Open Login Items & Extensions Settings" = "Open Login Items & Extensions Settings";
 
 /* No comment provided by engineer. */
-"Option key" = "Option key";
+"Option Key" = "Option Key";
 
 /* No comment provided by engineer. */
 "Option-1 through Option-9 open the corresponding app in the Dock." = "Option-1 through Option-9 open the corresponding app in the Dock.";
@@ -307,13 +304,10 @@
 /* No comment provided by engineer. */
 "Option-A opens the Apps view in Spotlight." = "Option-A opens the Apps view in Spotlight.";
 
-/* No comment provided by engineer. */
-"Option-arrow keys tile, fill, or return windows to their previous size." = "Option-arrow keys tile, fill, or return windows to their previous size.";
-
-/* No comment provided by engineer. */
+/* Shortcut name: remove one level of indentation from the selected lines */
 "Outdent" = "Outdent";
 
-/* No comment provided by engineer. */
+/* Shortcut name: paste the contents of the Clipboard */
 "Paste" = "Paste";
 
 /* Alert title when all permissions are granted */
@@ -323,24 +317,28 @@
 "Permissions Required" = "Permissions Required";
 
 /* No comment provided by engineer. */
-"Pressing Option twice opens the Apps view in Spotlight." = "Pressing Option twice opens the Apps view in Spotlight.";
-
-/* No comment provided by engineer. */
 "Pressing the Option key opens Mission Control." = "Pressing the Option key opens Mission Control.";
 
 /* No comment provided by engineer. */
+"Pressing the Option key twice opens the Apps view in Spotlight." = "Pressing the Option key twice opens the Apps view in Spotlight.";
+
+/* Shortcut name: print the document */
 "Print" = "Print";
 
-/* Button to quit the app */
+/* No comment provided by engineer. */
+"Quickly moving the pointer to the top-left corner of any screen opens Mission Control." = "Quickly moving the pointer to the top-left corner of any screen opens Mission Control.";
+
+/* Button to quit the app
+   Shortcut name: quit the app */
 "Quit" = "Quit";
 
 /* Menu item to quit the app */
 "Quit SuperOpt" = "Quit SuperOpt";
 
-/* No comment provided by engineer. */
+/* Shortcut name: redo the undone change */
 "Redo" = "Redo";
 
-/* No comment provided by engineer. */
+/* Shortcut name: reload the webpage */
 "Reload" = "Reload";
 
 /* No comment provided by engineer. */
@@ -349,16 +347,16 @@
 /* Remove button tooltip */
 "Remove the selected app" = "Remove the selected app";
 
-/* No comment provided by engineer. */
+/* Shortcut name: rename the selected item */
 "Rename" = "Rename";
 
-/* No comment provided by engineer. */
+/* Shortcut name: reopen the tab that was closed last */
 "Reopen Closed Tab" = "Reopen Closed Tab";
 
 /* Menu item to check and request permissions */
 "Request Permissions…" = "Request Permissions…";
 
-/* No comment provided by engineer. */
+/* Shortcut name: save the document */
 "Save" = "Save";
 
 /* No comment provided by engineer. */
@@ -368,24 +366,24 @@
 "Scroll to zoom in browsers" = "Scroll to zoom in browsers";
 
 /* No comment provided by engineer. */
-"Scrolling over the Apple menu moves that display to the next or previous space." = "Scrolling over the Apple menu moves that display to the next or previous space.";
+"Scrolling over the Apple menu switches that display to the next or previous space." = "Scrolling over the Apple menu switches that display to the next or previous space.";
 
-/* No comment provided by engineer. */
+/* Shortcut name: select everything */
 "Select All" = "Select All";
 
 /* Open panel message */
 "Select the apps you want to exclude." = "Select the apps you want to exclude.";
 
-/* No comment provided by engineer. */
+/* Shortcut name: extend the selection one word to the left */
 "Select Word Left" = "Select Word Left";
 
-/* No comment provided by engineer. */
+/* Shortcut name: extend the selection one word to the right */
 "Select Word Right" = "Select Word Right";
 
-/* No comment provided by engineer. */
+/* Shortcut name: open the app's own settings */
 "Settings" = "Settings";
 
-/* Menu item to open settings window */
+/* Menu item to open the settings window */
 "Settings…" = "Settings…";
 
 /* No comment provided by engineer. */
@@ -394,13 +392,13 @@
 /* No comment provided by engineer. */
 "Shortcuts" = "Shortcuts";
 
-/* No comment provided by engineer. */
+/* Shortcut name: show the browser's list of downloads */
 "Show Downloads" = "Show Downloads";
 
-/* No comment provided by engineer. */
+/* Shortcut name: show the browsing history */
 "Show History" = "Show History";
 
-/* No comment provided by engineer. */
+/* Shortcut name: toggle the browser's bookmarks bar */
 "Show or Hide Bookmarks Bar" = "Show or Hide Bookmarks Bar";
 
 /* Spoken when the space changes */
@@ -419,9 +417,9 @@
 "SuperOpt already has the permissions it needs." = "SuperOpt already has the permissions it needs.";
 
 /* Alert body for missing permissions — %@ is the list of missing permissions; shared by both permission alerts, so it can't name a specific button */
-"SuperOpt needs the following:\n\n%@\n\nGrant access in Privacy & Security settings." = "SuperOpt needs the following:\n\n%@\n\nGrant access in Privacy & Security settings.";
+"SuperOpt needs the following permissions:\n\n%@\n\nGrant access in Privacy & Security settings." = "SuperOpt needs the following permissions:\n\n%@\n\nGrant access in Privacy & Security settings.";
 
-/* Category hint */
+/* Tooltip for a shortcut category */
 "Tab and window management" = "Tab and window management";
 
 /* Shortcut category */
@@ -434,7 +432,7 @@
 "Text Editing" = "Text Editing";
 
 /* No comment provided by engineer. */
-"The Finder takes this position in the Dock. Other apps shift to fill the gap." = "The Finder takes this position in the Dock. Other apps shift to fill the gap.";
+"The Finder takes this position in the Option-1 through Option-9 order. Other apps shift to fill the gap." = "The Finder takes this position in the Option-1 through Option-9 order. Other apps shift to fill the gap.";
 
 /* No comment provided by engineer. */
 "The Home and End keys move the insertion point to the beginning or end of the line; Control-Home and Control-End move it to the beginning or end of the document." = "The Home and End keys move the insertion point to the beginning or end of the line; Control-Home and Control-End move it to the beginning or end of the document.";
@@ -443,9 +441,12 @@
 "The Menu key on Windows keyboards opens a shortcut menu." = "The Menu key on Windows keyboards opens a shortcut menu.";
 
 /* No comment provided by engineer. */
-"Tile assist" = "Tile assist";
+"The Option-arrow keys tile a window to the left or right, make it fill the screen, or return it to its previous size." = "The Option-arrow keys tile a window to the left or right, make it fill the screen, or return it to its previous size.";
 
 /* No comment provided by engineer. */
+"Tile assist" = "Tile assist";
+
+/* Scroll direction option; the inverse of Natural */
 "Traditional" = "Traditional";
 
 /* No comment provided by engineer. */
@@ -455,7 +456,7 @@
 "Turn off SuperOpt in these apps" = "Turn off SuperOpt in these apps";
 
 /* No comment provided by engineer. */
-"Turn off “Show menu bar background” in System Settings to use this feature." = "Turn off “Show menu bar background” in System Settings to use this feature.";
+"Turn off “Show menu bar background” in Menu Bar settings to use this feature." = "Turn off “Show menu bar background” in Menu Bar settings to use this feature.";
 
 /* No comment provided by engineer. */
 "Type to search in Mission Control" = "Type to search in Mission Control";
@@ -463,26 +464,26 @@
 /* No comment provided by engineer. */
 "Typing in Mission Control closes it and opens Spotlight with what you typed." = "Typing in Mission Control closes it and opens Spotlight with what you typed.";
 
-/* No comment provided by engineer. */
+/* Shortcut name: underline the selected text */
 "Underline" = "Underline";
 
-/* No comment provided by engineer. */
+/* Shortcut name: undo the last change */
 "Undo" = "Undo";
 
-/* No comment provided by engineer. */
+/* Shortcut name: search for the selected text */
 "Use Selection for Find" = "Use Selection for Find";
 
 /* Shortcut category */
 "View" = "View";
 
-/* No comment provided by engineer. */
+/* Shortcut name: view the webpage's HTML source */
 "View Source" = "View Source";
 
 /* No comment provided by engineer. */
 "When you tile a window to the left or right, SuperOpt suggests windows to fill the other half." = "When you tile a window to the left or right, SuperOpt suggests windows to fill the other half.";
 
 /* No comment provided by engineer. */
-"While you’re in Mission Control, SuperOpt keeps one desktop empty and removes other empty desktops." = "While you’re in Mission Control, SuperOpt keeps one desktop empty and removes other empty desktops.";
+"While you’re in Mission Control, SuperOpt keeps one empty desktop and removes other empty desktops." = "While you’re in Mission Control, SuperOpt keeps one empty desktop and removes other empty desktops.";
 
 /* Toggle description */
 "While you’re using an app in this list, SuperOpt turns off every feature and dims its own menu bar icon." = "While you’re using an app in this list, SuperOpt turns off every feature and dims its own menu bar icon.";
@@ -493,36 +494,36 @@
 /* No comment provided by engineer. */
 "Windows" = "Windows";
 
-/* Category hint */
+/* Tooltip for a shortcut category */
 "Word-level editing and text formatting" = "Word-level editing and text formatting";
 
-/* Alert body directing user to login items settings */
+/* Alert body directing the user to Login Items & Extensions settings */
 "You can manage login items in Login Items & Extensions settings." = "You can manage login items in Login Items & Extensions settings.";
 
-/* Category hint */
+/* Tooltip for a shortcut category */
 "Zoom and full screen" = "Zoom and full screen";
 
-/* No comment provided by engineer. */
+/* Shortcut name: zoom in */
 "Zoom In" = "Zoom In";
 
-/* No comment provided by engineer. */
+/* Shortcut name: zoom out */
 "Zoom Out" = "Zoom Out";
 
-/* No comment provided by engineer. */
+/* Picker option; keep the keycap symbols unchanged */
 "⌃X and ⌃V" = "⌃X and ⌃V";
 
-/* No comment provided by engineer. */
+/* Picker option; keep the keycap symbols unchanged */
 "⌘X and ⌘V" = "⌘X and ⌘V";
 
-/* No comment provided by engineer. */
+/* Row title; keep the keycap and arrow symbols unchanged */
 "⌥ → Mission Control" = "⌥ → Mission Control";
 
-/* No comment provided by engineer. */
+/* Row title; keep the keycap, digit range, and arrow unchanged */
 "⌥1–9 → apps in the Dock" = "⌥1–9 → apps in the Dock";
 
-/* No comment provided by engineer. */
+/* Row title; ⌥A is the Option-A key combo, keep it and the arrow unchanged */
 "⌥A → Apps" = "⌥A → Apps";
 
-/* No comment provided by engineer. */
+/* Row title; keep the keycap and arrow symbols unchanged */
 "⌥⌥ → Apps" = "⌥⌥ → Apps";
 

@@ -1,25 +1,28 @@
 /* No comment provided by engineer. */
-"A black bar appears behind the menu bar when a window fills the desktop." = "За строкой меню появляется черная полоса, когда окно заполняет Рабочий стол.";
+"A black bar appears behind the menu bar when a window fills the screen." = "За строкой меню появляется черная полоса, когда окно заполняет экран.";
 
 /* No comment provided by engineer. */
-"A middle click pastes the selected text, or the contents of the Clipboard if nothing is selected. Middle-clicking an app icon in the Dock opens a new window." = "Нажатие средней кнопки мыши вставляет выделенный текст, а если ничего не выделено — содержимое буфера обмена; нажатие средней кнопки мыши на значок приложения в Dock открывает новое окно.";
+"A close button appears on the window under the pointer in Mission Control." = "В Mission Control на окне под указателем появляется кнопка закрытия.";
 
-/* Menu item to show about panel */
-"About SuperOpt" = "О приложении SuperOpt";
+/* No comment provided by engineer. */
+"A middle click pastes the selected text, or the contents of the Clipboard if nothing is selected. Middle-clicking an app icon in the Dock opens a new window." = "Нажатие средней кнопки мыши вставляет выделенный текст, а если ничего не выделено — содержимое буфера обмена. Нажатие средней кнопки мыши на значок приложения в Dock открывает новое окно.";
 
-/* Category hint */
+/* Menu item to show the About panel */
+"About SuperOpt" = "О программе SuperOpt";
+
+/* Tooltip for a shortcut category */
 "Active only in browsers" = "Активны только в браузерах";
 
-/* Category hint */
+/* Tooltip for a shortcut category */
 "Active only in code editors" = "Активны только в редакторах кода";
 
-/* Category hint */
+/* Tooltip for a shortcut category */
 "Active only in terminal apps" = "Активны только в терминальных приложениях";
 
-/* Category hint */
+/* Tooltip for a shortcut category */
 "Active only in the Finder" = "Активны только в Finder";
 
-/* No comment provided by engineer. */
+/* Shortcut name: return the zoom level to 100% */
 "Actual Size" = "Реальный размер";
 
 /* Open panel button for adding an app */
@@ -28,10 +31,10 @@
 /* Add button tooltip */
 "Add an app" = "Добавить приложение";
 
-/* No comment provided by engineer. */
-"Add Bookmark" = "Добавить в закладки";
+/* Shortcut name: bookmark the current webpage */
+"Add Bookmark" = "Добавить закладку";
 
-/* No comment provided by engineer. */
+/* Shortcut name: turn the selected text into a link */
 "Add Link" = "Добавить ссылку";
 
 /* No comment provided by engineer. */
@@ -43,7 +46,7 @@
 /* No comment provided by engineer. */
 "Apps" = "Приложения";
 
-/* No comment provided by engineer. */
+/* Shortcut name: make the selected text bold */
 "Bold" = "Жирный";
 
 /* Shortcut category */
@@ -58,31 +61,28 @@
 /* No comment provided by engineer. */
 "Caps Lock indicator" = "Индикатор Caps Lock";
 
-/* OSD text when Caps Lock is turned off */
+/* Text shown on screen when Caps Lock is turned off */
 "Caps Lock Off" = "Caps Lock выключен";
 
-/* OSD text when Caps Lock is turned on */
+/* Text shown on screen when Caps Lock is turned on */
 "Caps Lock On" = "Caps Lock включен";
 
-/* No comment provided by engineer. */
-"Clear Browsing Data" = "Удалить данные о просмотре";
+/* Shortcut name: clear the browsing history and other site data */
+"Clear Browsing Data" = "Очистить данные о просмотре";
 
 /* No comment provided by engineer. */
-"Click-through focus" = "Активация окна первым нажатием";
+"Click-through focus" = "Активация окна с передачей нажатия";
 
 /* No comment provided by engineer. */
-"Clicking an inactive window brings it to the front and passes the click through to the item under the pointer." = "Нажатие на неактивное окно выводит его на передний план и одновременно передается элементу под указателем.";
+"Clicking an inactive window brings it to the front and passes the click through to the item under the pointer." = "Нажатие на неактивное окно выводит его на передний план и одновременно передается объекту под указателем.";
 
 /* No comment provided by engineer. */
-"Clicking the green button expands the window to fill the desktop instead of entering full screen." = "Нажатие зеленой кнопки разворачивает окно на весь Рабочий стол вместо перехода в полноэкранный режим.";
+"Clicking the green button expands the window to fill the screen instead of entering full screen." = "Нажатие зеленой кнопки разворачивает окно на весь экран вместо перехода в полноэкранный режим.";
 
-/* No comment provided by engineer. */
-"Close buttons appear on windows in Mission Control." = "На окнах в Mission Control появляются кнопки закрытия.";
-
-/* No comment provided by engineer. */
+/* Shortcut name: close the current tab */
 "Close Tab" = "Закрыть вкладку";
 
-/* No comment provided by engineer. */
+/* Shortcut name: close the current window */
 "Close Window" = "Закрыть окно";
 
 /* No comment provided by engineer. */
@@ -91,44 +91,47 @@
 /* Shortcut category */
 "Code Editors" = "Редакторы кода";
 
-/* No comment provided by engineer. */
+/* Shortcut name: open the code editor's command palette */
 "Command Palette" = "Палитра команд";
 
-/* No comment provided by engineer. */
+/* Shortcut name: comment out the selected lines of code, or uncomment them */
 "Comment or Uncomment" = "Закомментировать или раскомментировать";
 
-/* No comment provided by engineer. */
+/* Shortcut name: confirm a dialog or submit a form */
 "Confirm" = "Подтвердить";
 
 /* Button to retry after granting permissions */
 "Continue" = "Продолжить";
 
 /* No comment provided by engineer. */
-"Control-scroll zooms in and out." = "Прокрутка с нажатой клавишей Control изменяет масштаб.";
+"Control-scroll zooms in and out." = "Прокрутка с нажатой клавишей Control увеличивает и уменьшает масштаб.";
 
-/* No comment provided by engineer. */
+/* Shortcut name: copy the selection */
 "Copy" = "Скопировать";
 
-/* Category hint */
+/* Tooltip for a shortcut category */
 "Copy, Paste, Undo, Find, and other essentials" = "«Скопировать», «Вставить», «Отменить», «Найти» и другие основные действия";
 
-/* No comment provided by engineer. */
+/* Shortcut name: cut the selection */
 "Cut" = "Вырезать";
 
 /* No comment provided by engineer. */
 "Cut and paste files in the Finder" = "Вырезание и вставка файлов в Finder";
 
 /* No comment provided by engineer. */
-"Cut marks the selected files to be moved. Paste moves them to the current folder." = "«Вырезать» помечает выделенные файлы для перемещения; «Вставить» перемещает их в текущую папку.";
+"Cut marks the selected files to be moved. Paste moves them to the current folder." = "«Вырезать» помечает выбранные файлы для перемещения. «Вставить» перемещает их в текущую папку.";
 
 /* No comment provided by engineer. */
 "Dark menu bar" = "Темная строка меню";
 
-/* No comment provided by engineer. */
+/* Shortcut name: delete the line the insertion point is on */
 "Delete Line" = "Удалить строку";
 
-/* No comment provided by engineer. */
-"Delete Word" = "Удалить слово слева";
+/* Shortcut name: delete the word before the insertion point */
+"Delete Word Left" = "Удалить слово слева";
+
+/* Shortcut name: delete the word after the insertion point */
+"Delete Word Right" = "Удалить слово справа";
 
 /* Settings pane title */
 "Desktop" = "Рабочий стол";
@@ -136,43 +139,43 @@
 /* No comment provided by engineer. */
 "Detect integrated terminals in code editors" = "Определять встроенные терминалы в редакторах кода";
 
-/* No comment provided by engineer. */
+/* Shortcut name: open the browser's developer tools */
 "Developer Tools" = "Инструменты разработчика";
 
 /* Permission name */
 "Device Control and Data Access" = "Управление устройством и доступ к данным";
 
-/* No comment provided by engineer. */
+/* Shortcut name: duplicate the current line or selection */
 "Duplicate" = "Дублировать";
 
 /* No comment provided by engineer. */
 "Dynamic Spaces" = "Динамические пространства";
 
-/* No comment provided by engineer. */
+/* Shortcut name: put the window into full screen */
 "Enter Full Screen" = "Перейти в полноэкранный режим";
 
 /* Settings pane title */
 "Excluded Apps" = "Исключенные приложения";
 
-/* No comment provided by engineer. */
+/* Shortcut name: extend the selection one line down */
 "Extend Selection Down" = "Расширить выделение вниз";
 
-/* No comment provided by engineer. */
+/* Shortcut name: extend the selection one line up */
 "Extend Selection Up" = "Расширить выделение вверх";
 
 /* Shortcut category */
 "File" = "Файл";
 
-/* No comment provided by engineer. */
+/* Shortcut name: open the find field */
 "Find" = "Найти";
 
-/* No comment provided by engineer. */
+/* Shortcut name: open find and replace */
 "Find and Replace" = "Найти и заменить";
 
-/* No comment provided by engineer. */
+/* Shortcut name: go to the next search result */
 "Find Next" = "Найти далее";
 
-/* No comment provided by engineer. */
+/* Shortcut name: go to the previous search result */
 "Find Previous" = "Найти ранее";
 
 /* Shortcut category */
@@ -181,23 +184,20 @@
 /* No comment provided by engineer. */
 "Finder position" = "Позиция Finder";
 
-/* No comment provided by engineer. */
+/* Shortcut name: move keyboard focus to the browser's address bar */
 "Focus Address Bar" = "Перейти в адресную строку";
-
-/* No comment provided by engineer. */
-"Forward Delete Word" = "Удалить слово справа";
 
 /* Shortcut category */
 "General" = "Основные";
 
-/* No comment provided by engineer. */
+/* Shortcut name: open the Finder info window for the selection */
 "Get Info" = "Свойства";
 
 /* About panel link text */
 "GitHub" = "GitHub";
 
 /* No comment provided by engineer. */
-"Green button fills the desktop" = "Заполнение Рабочего стола при нажатии зеленой кнопки";
+"Green button fills the screen" = "Зеленая кнопка разворачивает окно на весь экран";
 
 /* No comment provided by engineer. */
 "Home and End" = "Home и End";
@@ -205,7 +205,7 @@
 /* No comment provided by engineer. */
 "Hot corner" = "Активный угол";
 
-/* No comment provided by engineer. */
+/* Shortcut name: indent the selected lines */
 "Indent" = "Увеличить отступ";
 
 /* Settings pane title */
@@ -214,20 +214,20 @@
 /* Permission name */
 "Input Monitoring" = "Мониторинг ввода";
 
-/* No comment provided by engineer. */
+/* Shortcut name: insert a blank line above the current one */
 "Insert Line Above" = "Вставить строку выше";
 
-/* No comment provided by engineer. */
+/* Shortcut name: make the selected text italic */
 "Italic" = "Курсив";
 
 /* Settings pane title */
 "Keyboard" = "Клавиатура";
 
-/* No comment provided by engineer. */
+/* Shortcut name: lock the screen */
 "Lock Screen" = "Заблокировать экран";
 
 /* No comment provided by engineer. */
-"Maps Linux keyboard shortcuts to their Mac equivalents." = "Сопоставляет сочетания клавиш Linux с их аналогами на Mac.";
+"Maps Linux keyboard shortcuts to their macOS equivalents." = "Заменяет сочетания клавиш Linux их эквивалентами в macOS.";
 
 /* No comment provided by engineer. */
 "Menu Bar" = "Строка меню";
@@ -244,41 +244,38 @@
 /* No comment provided by engineer. */
 "Mouse" = "Мышь";
 
-/* No comment provided by engineer. */
+/* Shortcut name: move the current line down one line */
 "Move Line Down" = "Переместить строку вниз";
 
-/* No comment provided by engineer. */
+/* Shortcut name: move the current line up one line */
 "Move Line Up" = "Переместить строку вверх";
 
-/* No comment provided by engineer. */
+/* Shortcut name: move the selected items to the Trash */
 "Move to Trash" = "Переместить в Корзину";
 
-/* No comment provided by engineer. */
+/* Shortcut name: move the insertion point one word to the left */
 "Move Word Left" = "Переместить на слово влево";
 
-/* No comment provided by engineer. */
+/* Shortcut name: move the insertion point one word to the right */
 "Move Word Right" = "Переместить на слово вправо";
 
-/* No comment provided by engineer. */
-"Moving the pointer to the top-left corner of any screen opens Mission Control." = "Перемещение указателя в левый верхний угол любого экрана открывает Mission Control.";
-
-/* No comment provided by engineer. */
+/* Scroll direction option, as in Trackpad settings */
 "Natural" = "Естественная";
 
-/* No comment provided by engineer. */
-"New" = "Новый";
+/* Shortcut name: create a new document */
+"New" = "Создать";
 
-/* No comment provided by engineer. */
+/* Shortcut name: open a new private browsing window */
 "New Private Window" = "Новое частное окно";
 
-/* No comment provided by engineer. */
+/* Shortcut name: open a new tab */
 "New Tab" = "Новая вкладка";
 
-/* No comment provided by engineer. */
+/* Shortcut name: open a new window */
 "New Window" = "Новое окно";
 
-/* Category hint */
-"New, Save, Print, and Quit" = "«Новый», «Сохранить», «Напечатать» и «Завершить»";
+/* Tooltip for a shortcut category */
+"New, Save, Print, and Quit" = "«Создать», «Сохранить», «Напечатать» и «Завершить»";
 
 /* Shown in place of an empty list of apps */
 "No apps are excluded." = "Нет исключенных приложений.";
@@ -289,31 +286,28 @@
 /* Menu item for starting the app at login */
 "Open at Login" = "Открывать при входе";
 
-/* Button to open Accessibility settings */
-"Open Device Control and Data Access settings" = "Открыть раздел «Управление устройством и доступ к данным»";
+/* Button that opens the Device Control and Data Access pane of Privacy & Security settings */
+"Open Device Control and Data Access Settings" = "Открыть раздел «Управление устройством и доступ к данным»";
 
-/* Button to open Input Monitoring settings */
-"Open Input Monitoring settings" = "Открыть раздел «Мониторинг ввода»";
+/* Button that opens the Input Monitoring pane of Privacy & Security settings */
+"Open Input Monitoring Settings" = "Открыть раздел «Мониторинг ввода»";
 
-/* Button to open login items settings */
-"Open Login Items & Extensions settings" = "Открыть раздел «Объекты входа и расширения»";
-
-/* No comment provided by engineer. */
-"Option key" = "Клавиша Option";
+/* Button that opens the Login Items & Extensions pane of System Settings */
+"Open Login Items & Extensions Settings" = "Открыть раздел «Объекты входа и расширения»";
 
 /* No comment provided by engineer. */
-"Option-1 through Option-9 open the corresponding app in the Dock." = "Сочетания с Option-1 по Option-9 открывают соответствующие приложения в Dock.";
+"Option Key" = "Клавиша Option";
+
+/* No comment provided by engineer. */
+"Option-1 through Option-9 open the corresponding app in the Dock." = "Сочетания клавиш от Option-1 до Option-9 открывают соответствующие приложения в Dock.";
 
 /* No comment provided by engineer. */
 "Option-A opens the Apps view in Spotlight." = "Option-A открывает раздел «Приложения» в Spotlight.";
 
-/* No comment provided by engineer. */
-"Option-arrow keys tile, fill, or return windows to their previous size." = "Сочетания Option со стрелками помещают окна в половину экрана, заполняют экран или возвращают окна к предыдущему размеру.";
-
-/* No comment provided by engineer. */
+/* Shortcut name: remove one level of indentation from the selected lines */
 "Outdent" = "Уменьшить отступ";
 
-/* No comment provided by engineer. */
+/* Shortcut name: paste the contents of the Clipboard */
 "Paste" = "Вставить";
 
 /* Alert title when all permissions are granted */
@@ -323,24 +317,28 @@
 "Permissions Required" = "Требуются разрешения";
 
 /* No comment provided by engineer. */
-"Pressing Option twice opens the Apps view in Spotlight." = "Двойное нажатие клавиши Option открывает раздел «Приложения» в Spotlight.";
-
-/* No comment provided by engineer. */
 "Pressing the Option key opens Mission Control." = "Нажатие клавиши Option открывает Mission Control.";
 
 /* No comment provided by engineer. */
+"Pressing the Option key twice opens the Apps view in Spotlight." = "Двойное нажатие клавиши Option открывает раздел «Приложения» в Spotlight.";
+
+/* Shortcut name: print the document */
 "Print" = "Напечатать";
 
-/* Button to quit the app */
+/* No comment provided by engineer. */
+"Quickly moving the pointer to the top-left corner of any screen opens Mission Control." = "Быстрое перемещение указателя в левый верхний угол любого экрана открывает Mission Control.";
+
+/* Button to quit the app
+   Shortcut name: quit the app */
 "Quit" = "Завершить";
 
 /* Menu item to quit the app */
 "Quit SuperOpt" = "Завершить SuperOpt";
 
-/* No comment provided by engineer. */
+/* Shortcut name: redo the undone change */
 "Redo" = "Повторить";
 
-/* No comment provided by engineer. */
+/* Shortcut name: reload the webpage */
 "Reload" = "Перезагрузить страницу";
 
 /* No comment provided by engineer. */
@@ -349,16 +347,16 @@
 /* Remove button tooltip */
 "Remove the selected app" = "Удалить выбранное приложение";
 
-/* No comment provided by engineer. */
+/* Shortcut name: rename the selected item */
 "Rename" = "Переименовать";
 
-/* No comment provided by engineer. */
+/* Shortcut name: reopen the tab that was closed last */
 "Reopen Closed Tab" = "Открыть последнюю закрытую вкладку";
 
 /* Menu item to check and request permissions */
 "Request Permissions…" = "Запросить разрешения…";
 
-/* No comment provided by engineer. */
+/* Shortcut name: save the document */
 "Save" = "Сохранить";
 
 /* No comment provided by engineer. */
@@ -368,24 +366,24 @@
 "Scroll to zoom in browsers" = "Масштабирование прокруткой в браузерах";
 
 /* No comment provided by engineer. */
-"Scrolling over the Apple menu moves that display to the next or previous space." = "Прокрутка над меню Apple переключает этот дисплей на следующее или предыдущее пространство.";
+"Scrolling over the Apple menu switches that display to the next or previous space." = "Прокрутка над меню Apple переключает этот дисплей на следующее или предыдущее пространство.";
 
-/* No comment provided by engineer. */
+/* Shortcut name: select everything */
 "Select All" = "Выбрать все";
 
 /* Open panel message */
 "Select the apps you want to exclude." = "Выберите приложения, которые нужно исключить.";
 
-/* No comment provided by engineer. */
+/* Shortcut name: extend the selection one word to the left */
 "Select Word Left" = "Расширить выделение на слово влево";
 
-/* No comment provided by engineer. */
+/* Shortcut name: extend the selection one word to the right */
 "Select Word Right" = "Расширить выделение на слово вправо";
 
-/* No comment provided by engineer. */
+/* Shortcut name: open the app's own settings */
 "Settings" = "Настройки";
 
-/* Menu item to open settings window */
+/* Menu item to open the settings window */
 "Settings…" = "Настройки…";
 
 /* No comment provided by engineer. */
@@ -394,13 +392,13 @@
 /* No comment provided by engineer. */
 "Shortcuts" = "Сочетания клавиш";
 
-/* No comment provided by engineer. */
+/* Shortcut name: show the browser's list of downloads */
 "Show Downloads" = "Показать загрузки";
 
-/* No comment provided by engineer. */
+/* Shortcut name: show the browsing history */
 "Show History" = "Показать историю";
 
-/* No comment provided by engineer. */
+/* Shortcut name: toggle the browser's bookmarks bar */
 "Show or Hide Bookmarks Bar" = "Показать или скрыть панель закладок";
 
 /* Spoken when the space changes */
@@ -419,9 +417,9 @@
 "SuperOpt already has the permissions it needs." = "У SuperOpt уже есть все необходимые разрешения.";
 
 /* Alert body for missing permissions — %@ is the list of missing permissions; shared by both permission alerts, so it can't name a specific button */
-"SuperOpt needs the following:\n\n%@\n\nGrant access in Privacy & Security settings." = "Для SuperOpt требуется следующее:\n\n%@\n\nПредоставьте доступ в разделе настроек «Конфиденциальность и безопасность».";
+"SuperOpt needs the following permissions:\n\n%@\n\nGrant access in Privacy & Security settings." = "SuperOpt требуются следующие разрешения:\n\n%@\n\nПредоставьте доступ в разделе «Конфиденциальность и безопасность» Системных настроек.";
 
-/* Category hint */
+/* Tooltip for a shortcut category */
 "Tab and window management" = "Управление вкладками и окнами";
 
 /* Shortcut category */
@@ -434,7 +432,7 @@
 "Text Editing" = "Редактирование текста";
 
 /* No comment provided by engineer. */
-"The Finder takes this position in the Dock. Other apps shift to fill the gap." = "Finder занимает эту позицию в Dock, а остальные приложения сдвигаются, заполняя освободившееся место.";
+"The Finder takes this position in the Option-1 through Option-9 order. Other apps shift to fill the gap." = "Finder занимает эту позицию в порядке от Option-1 до Option-9. Остальные приложения сдвигаются, чтобы заполнить освободившееся место.";
 
 /* No comment provided by engineer. */
 "The Home and End keys move the insertion point to the beginning or end of the line; Control-Home and Control-End move it to the beginning or end of the document." = "Клавиши Home и End перемещают точку вставки в начало или конец строки; Control-Home и Control-End — в начало или конец документа.";
@@ -443,19 +441,22 @@
 "The Menu key on Windows keyboards opens a shortcut menu." = "Клавиша Menu на клавиатурах для Windows открывает контекстное меню.";
 
 /* No comment provided by engineer. */
-"Tile assist" = "Помощник при создании окон-плиток";
+"The Option-arrow keys tile a window to the left or right, make it fill the screen, or return it to its previous size." = "Сочетания клавиш Option со стрелками помещают окно в левую или правую половину экрана, разворачивают его на весь экран или возвращают к предыдущему размеру.";
 
 /* No comment provided by engineer. */
+"Tile assist" = "Помощник окон-плиток";
+
+/* Scroll direction option; the inverse of Natural */
 "Traditional" = "Традиционная";
 
 /* No comment provided by engineer. */
-"Treats the integrated terminal in code editors such as Visual Studio Code and Cursor as a terminal app, so Control-C and similar shortcuts pass through unchanged." = "Рассматривает встроенный терминал в таких редакторах кода, как Visual Studio Code и Cursor, в качестве терминального приложения, чтобы Control-C и аналогичные сочетания клавиш передавались без изменений.";
+"Treats the integrated terminal in code editors such as Visual Studio Code and Cursor as a terminal app, so Control-C and similar shortcuts pass through unchanged." = "Считает встроенный терминал в таких редакторах кода, как Visual Studio Code и Cursor, терминальным приложением, чтобы Control-C и аналогичные сочетания клавиш передавались без изменений.";
 
 /* Toggle label */
-"Turn off SuperOpt in these apps" = "Отключать SuperOpt в этих приложениях";
+"Turn off SuperOpt in these apps" = "Выключать SuperOpt в этих приложениях";
 
 /* No comment provided by engineer. */
-"Turn off “Show menu bar background” in System Settings to use this feature." = "Выключите параметр «Показывать фон строки меню» в Системных настройках, чтобы использовать эту функцию.";
+"Turn off “Show menu bar background” in Menu Bar settings to use this feature." = "Чтобы использовать эту функцию, выключите параметр «Показывать фон строки меню» в настройках строки меню.";
 
 /* No comment provided by engineer. */
 "Type to search in Mission Control" = "Ввод текста для поиска в Mission Control";
@@ -463,29 +464,29 @@
 /* No comment provided by engineer. */
 "Typing in Mission Control closes it and opens Spotlight with what you typed." = "Ввод текста в Mission Control закрывает его и открывает Spotlight с введенным текстом.";
 
-/* No comment provided by engineer. */
+/* Shortcut name: underline the selected text */
 "Underline" = "Подчеркнутый";
 
-/* No comment provided by engineer. */
+/* Shortcut name: undo the last change */
 "Undo" = "Отменить";
 
-/* No comment provided by engineer. */
-"Use Selection for Find" = "Использовать выделенное для поиска";
+/* Shortcut name: search for the selected text */
+"Use Selection for Find" = "Найти выбранное";
 
 /* Shortcut category */
 "View" = "Вид";
 
-/* No comment provided by engineer. */
+/* Shortcut name: view the webpage's HTML source */
 "View Source" = "Показать исходный код";
 
 /* No comment provided by engineer. */
 "When you tile a window to the left or right, SuperOpt suggests windows to fill the other half." = "Когда Вы помещаете окно в левую или правую половину экрана, SuperOpt предлагает окна для заполнения другой половины.";
 
 /* No comment provided by engineer. */
-"While you’re in Mission Control, SuperOpt keeps one desktop empty and removes other empty desktops." = "Пока открыт Mission Control, SuperOpt оставляет один Рабочий стол пустым и удаляет остальные пустые Рабочие столы.";
+"While you’re in Mission Control, SuperOpt keeps one empty desktop and removes other empty desktops." = "Пока открыт Mission Control, SuperOpt оставляет один пустой рабочий стол и удаляет остальные пустые рабочие столы.";
 
 /* Toggle description */
-"While you’re using an app in this list, SuperOpt turns off every feature and dims its own menu bar icon." = "Пока Вы работаете в приложении из этого списка, SuperOpt отключает все функции и затемняет свой значок в строке меню.";
+"While you’re using an app in this list, SuperOpt turns off every feature and dims its own menu bar icon." = "Пока Вы работаете в приложении из этого списка, SuperOpt выключает все функции и затемняет свой значок в строке меню.";
 
 /* No comment provided by engineer. */
 "Window tiling" = "Окна-плитки";
@@ -493,36 +494,36 @@
 /* No comment provided by engineer. */
 "Windows" = "Окна";
 
-/* Category hint */
+/* Tooltip for a shortcut category */
 "Word-level editing and text formatting" = "Редактирование на уровне слов и форматирование текста";
 
-/* Alert body directing user to login items settings */
-"You can manage login items in Login Items & Extensions settings." = "Управлять объектами входа можно в разделе настроек «Объекты входа и расширения».";
+/* Alert body directing the user to Login Items & Extensions settings */
+"You can manage login items in Login Items & Extensions settings." = "Управлять объектами входа можно в разделе «Объекты входа и расширения» Системных настроек.";
 
-/* Category hint */
+/* Tooltip for a shortcut category */
 "Zoom and full screen" = "Масштабирование и полноэкранный режим";
 
-/* No comment provided by engineer. */
+/* Shortcut name: zoom in */
 "Zoom In" = "Увеличить";
 
-/* No comment provided by engineer. */
+/* Shortcut name: zoom out */
 "Zoom Out" = "Уменьшить";
 
-/* No comment provided by engineer. */
+/* Picker option; keep the keycap symbols unchanged */
 "⌃X and ⌃V" = "⌃X и ⌃V";
 
-/* No comment provided by engineer. */
+/* Picker option; keep the keycap symbols unchanged */
 "⌘X and ⌘V" = "⌘X и ⌘V";
 
-/* No comment provided by engineer. */
+/* Row title; keep the keycap and arrow symbols unchanged */
 "⌥ → Mission Control" = "⌥ → Mission Control";
 
-/* No comment provided by engineer. */
+/* Row title; keep the keycap, digit range, and arrow unchanged */
 "⌥1–9 → apps in the Dock" = "⌥1–9 → приложения в Dock";
 
-/* No comment provided by engineer. */
+/* Row title; ⌥A is the Option-A key combo, keep it and the arrow unchanged */
 "⌥A → Apps" = "⌥A → Приложения";
 
-/* No comment provided by engineer. */
+/* Row title; keep the keycap and arrow symbols unchanged */
 "⌥⌥ → Apps" = "⌥⌥ → Приложения";
 

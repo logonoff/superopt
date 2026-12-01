@@ -25,12 +25,15 @@ struct DesktopPane: View {
             Section {
                 Toggle(isOn: $hotCorners) {
                     Text("Hot corner")
-                    Text("Moving the pointer to the top-left corner of any screen opens Mission Control.")
+                    Text("""
+                        Quickly moving the pointer to the top-left corner of any \
+                        screen opens Mission Control.
+                        """)
                 }
 
                 Toggle(isOn: $mcClose) {
                     Text("Close windows in Mission Control")
-                    Text("Close buttons appear on windows in Mission Control.")
+                    Text("A close button appears on the window under the pointer in Mission Control.")
                 }
 
                 Picker(selection: $mcTypeToSearchMode) {
@@ -49,15 +52,15 @@ struct DesktopPane: View {
                 Toggle(isOn: $dynamicSpaces) {
                     Text("Dynamic Spaces")
                     Text("""
-                        While you’re in Mission Control, SuperOpt keeps one desktop \
-                        empty and removes other empty desktops.
+                        While you’re in Mission Control, SuperOpt keeps one empty \
+                        desktop and removes other empty desktops.
                         """)
                 }
 
                 Toggle(isOn: $spaceScroll) {
                     Text("Scroll to switch spaces")
                     Text("""
-                        Scrolling over the Apple menu moves that display to the \
+                        Scrolling over the Apple menu switches that display to the \
                         next or previous space.
                         """)
                 }
@@ -72,16 +75,19 @@ struct DesktopPane: View {
 
             Section {
                 Toggle(isOn: $zoomButton) {
-                    Text("Green button fills the desktop")
+                    Text("Green button fills the screen")
                     Text("""
-                        Clicking the green button expands the window to fill the desktop \
+                        Clicking the green button expands the window to fill the screen \
                         instead of entering full screen.
                         """)
                 }
 
                 Toggle(isOn: $windowTiling) {
                     Text("Window tiling")
-                    Text("Option-arrow keys tile, fill, or return windows to their previous size.")
+                    Text("""
+                        The Option-arrow keys tile a window to the left or right, make it fill the \
+                        screen, or return it to its previous size.
+                        """)
                 }
 
                 Toggle(isOn: $snapAssist) {
@@ -99,9 +105,9 @@ struct DesktopPane: View {
                 Toggle(isOn: $menuBarBg) {
                     Text("Dark menu bar")
                     if systemMenuBarBgOn {
-                        Text("Turn off “Show menu bar background” in System Settings to use this feature.")
+                        Text("Turn off “Show menu bar background” in Menu Bar settings to use this feature.")
                     } else {
-                        Text("A black bar appears behind the menu bar when a window fills the desktop.")
+                        Text("A black bar appears behind the menu bar when a window fills the screen.")
                     }
                 }
                 .disabled(systemMenuBarBgOn)
@@ -159,7 +165,7 @@ struct KeyboardPane: View {
             Section {
                 Toggle(isOn: $gnomeShortcuts) {
                     Text("Remap Linux shortcuts")
-                    Text("Maps Linux keyboard shortcuts to their Mac equivalents.")
+                    Text("Maps Linux keyboard shortcuts to their macOS equivalents.")
                 }
 
                 // The row stays visible while the setting is on: the detector
@@ -235,21 +241,23 @@ struct InputPane: View {
         Form {
             Section {
                 Toggle(isOn: $optSingle) {
-                    Text("⌥ → Mission Control")
+                    Text("⌥ → Mission Control", comment: "Row title; keep the keycap and arrow symbols unchanged")
                     Text("Pressing the Option key opens Mission Control.")
                 }
                 Toggle(isOn: $optDouble) {
-                    Text("⌥⌥ → Apps")
-                    Text("Pressing Option twice opens the Apps view in Spotlight.")
+                    Text("⌥⌥ → Apps", comment: "Row title; keep the keycap and arrow symbols unchanged")
+                    Text("Pressing the Option key twice opens the Apps view in Spotlight.")
                 }
 
                 Toggle(isOn: $appGrid) {
-                    Text("⌥A → Apps")
+                    Text("⌥A → Apps",
+                         comment: "Row title; ⌥A is the Option-A key combo, keep it and the arrow unchanged")
                     Text("Option-A opens the Apps view in Spotlight.")
                 }
 
                 Toggle(isOn: $dockShortcuts) {
-                    Text("⌥1–9 → apps in the Dock")
+                    Text("⌥1–9 → apps in the Dock",
+                         comment: "Row title; keep the keycap, digit range, and arrow unchanged")
                     Text("Option-1 through Option-9 open the corresponding app in the Dock.")
                 }
                 Picker(selection: $finderPosition) {
@@ -257,13 +265,16 @@ struct InputPane: View {
                     ForEach(1...9, id: \.self) { Text(verbatim: "\($0)").tag($0) }
                 } label: {
                     Text("Finder position")
-                    Text("The Finder takes this position in the Dock. Other apps shift to fill the gap.")
+                    Text("""
+                        The Finder takes this position in the Option-1 through \
+                        Option-9 order. Other apps shift to fill the gap.
+                        """)
                 }
                 // Inert while the parent feature is off — the position is
                 // only read on the ⌥1–9 path.
                 .disabled(!dockShortcuts)
             } header: {
-                Text("Option key")
+                Text("Option Key")
             }
 
             Section {
@@ -282,8 +293,12 @@ struct InputPane: View {
 
                 Picker(selection: $scrollZoomMode) {
                     Text("Off").tag(ScrollZoomMode.off.rawValue)
-                    Text("Natural").tag(ScrollZoomMode.natural.rawValue)
-                    Text("Traditional").tag(ScrollZoomMode.traditional.rawValue)
+                    Text("Natural",
+                         comment: "Scroll direction option, as in Trackpad settings")
+                        .tag(ScrollZoomMode.natural.rawValue)
+                    Text("Traditional",
+                         comment: "Scroll direction option; the inverse of Natural")
+                        .tag(ScrollZoomMode.traditional.rawValue)
                 } label: {
                     Text("Scroll to zoom in browsers")
                     Text("Control-scroll zooms in and out.")
@@ -295,8 +310,12 @@ struct InputPane: View {
             Section {
                 Picker(selection: $finderCutMode) {
                     Text("Off").tag(FinderCutMode.off.rawValue)
-                    Text("⌘X and ⌘V").tag(FinderCutMode.command.rawValue)
-                    Text("⌃X and ⌃V").tag(FinderCutMode.control.rawValue)
+                    Text("⌘X and ⌘V",
+                         comment: "Picker option; keep the keycap symbols unchanged")
+                        .tag(FinderCutMode.command.rawValue)
+                    Text("⌃X and ⌃V",
+                         comment: "Picker option; keep the keycap symbols unchanged")
+                        .tag(FinderCutMode.control.rawValue)
                 } label: {
                     cutPasteLabel
                 }

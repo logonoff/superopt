@@ -23,11 +23,14 @@ class PermissionHelper {
         "x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent"
 
     private static var openAccessibilityTitle: String {
-        NSLocalizedString("Open Device Control and Data Access settings",
-                          comment: "Button to open Accessibility settings")
+        NSLocalizedString("Open Device Control and Data Access Settings",
+                          comment: "Button that opens the Device Control and Data Access "
+                              + "pane of Privacy & Security settings")
     }
     private static var openInputMonitoringTitle: String {
-        NSLocalizedString("Open Input Monitoring settings", comment: "Button to open Input Monitoring settings")
+        NSLocalizedString("Open Input Monitoring Settings",
+                          comment: "Button that opens the Input Monitoring pane of "
+                              + "Privacy & Security settings")
     }
     private static var permissionsRequiredTitle: String {
         NSLocalizedString("Permissions Required", comment: "Alert title for missing permissions")
@@ -65,7 +68,7 @@ class PermissionHelper {
 
     private func formatPermissionsMessage(_ missing: [String]) -> String {
         let format = NSLocalizedString(
-            "SuperOpt needs the following:\n\n%@\n\n"
+            "SuperOpt needs the following permissions:\n\n%@\n\n"
             + "Grant access in Privacy & Security settings.",
             comment: "Alert body for missing permissions — %@ is the list of missing permissions; "
                 + "shared by both permission alerts, so it can't name a specific button")

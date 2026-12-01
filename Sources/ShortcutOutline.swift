@@ -48,23 +48,31 @@ final class ShortcutNode: Identifiable {
     /// the qualifier lives on hover.
     private static let categoryHints: [String: String] = [
         NSLocalizedString("General", comment: "Shortcut category"):
-            NSLocalizedString("Copy, Paste, Undo, Find, and other essentials", comment: "Category hint"),
+            NSLocalizedString("Copy, Paste, Undo, Find, and other essentials",
+                              comment: "Tooltip for a shortcut category"),
         NSLocalizedString("File", comment: "Shortcut category"):
-            NSLocalizedString("New, Save, Print, and Quit", comment: "Category hint"),
+            NSLocalizedString("New, Save, Print, and Quit",
+                              comment: "Tooltip for a shortcut category"),
         NSLocalizedString("View", comment: "Shortcut category"):
-            NSLocalizedString("Zoom and full screen", comment: "Category hint"),
+            NSLocalizedString("Zoom and full screen",
+                              comment: "Tooltip for a shortcut category"),
         NSLocalizedString("Text Editing", comment: "Shortcut category"):
-            NSLocalizedString("Word-level editing and text formatting", comment: "Category hint"),
+            NSLocalizedString("Word-level editing and text formatting",
+                              comment: "Tooltip for a shortcut category"),
         NSLocalizedString("Finder", comment: "Shortcut category"):
-            NSLocalizedString("Active only in the Finder", comment: "Category hint"),
+            NSLocalizedString("Active only in the Finder",
+                              comment: "Tooltip for a shortcut category"),
         NSLocalizedString("Tabs & Windows", comment: "Shortcut category"):
-            NSLocalizedString("Tab and window management", comment: "Category hint"),
+            NSLocalizedString("Tab and window management",
+                              comment: "Tooltip for a shortcut category"),
         NSLocalizedString("Browsers", comment: "Shortcut category"):
-            NSLocalizedString("Active only in browsers", comment: "Category hint"),
+            NSLocalizedString("Active only in browsers",
+                              comment: "Tooltip for a shortcut category"),
         NSLocalizedString("Terminal", comment: "Shortcut category"):
-            NSLocalizedString("Active only in terminal apps", comment: "Category hint"),
+            NSLocalizedString("Active only in terminal apps",
+                              comment: "Tooltip for a shortcut category"),
         NSLocalizedString("Code Editors", comment: "Shortcut category"):
-            NSLocalizedString("Active only in code editors", comment: "Category hint")
+            NSLocalizedString("Active only in code editors", comment: "Tooltip for a shortcut category")
     ]
 }
 

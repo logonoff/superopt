@@ -4,7 +4,7 @@ cask "superopt" do
 
   url "https://github.com/logonoff/superopt/releases/download/#{version}/SuperOpt.zip"
   name "SuperOpt"
-  desc "Remaps keyboard shortcuts among other things to make macOS feel like Linux and GNOME!"
+  desc "Menu bar app that brings GNOME desktop behavior to macOS"
   homepage "https://logonoff.co/superopt"
 
   livecheck do
@@ -26,11 +26,11 @@ cask "superopt" do
     SuperOpt requires two permissions:
       Device Control and Data Access
       Input Monitoring
-    Turn both on in System Settings > Privacy & Security the first time you open SuperOpt.
+    The first time you open SuperOpt, turn both on in System Settings > Privacy & Security.
 
     SuperOpt isn’t signed with a Developer ID certificate.
-    The Homebrew cask removes the quarantine attribute automatically.
-    If macOS still says the app is damaged, run:
+    The Homebrew cask removes the quarantine attribute for you.
+    If macOS still says SuperOpt is damaged and can’t be opened, run:
       xattr -rd com.apple.quarantine #{appdir}/SuperOpt.app
   EOS
 end

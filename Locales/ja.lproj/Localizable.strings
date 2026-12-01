@@ -1,25 +1,28 @@
 /* No comment provided by engineer. */
-"A black bar appears behind the menu bar when a window fills the desktop." = "ウインドウがデスクトップ全体に広がっているとき、メニューバーの背面に黒いバーを表示します。";
+"A black bar appears behind the menu bar when a window fills the screen." = "ウインドウが画面全体に広がっているとき、メニューバーの背面に黒いバーを表示します。";
 
 /* No comment provided by engineer. */
-"A middle click pastes the selected text, or the contents of the Clipboard if nothing is selected. Middle-clicking an app icon in the Dock opens a new window." = "マウスの中央ボタンをクリックすると、選択したテキストをペーストします。何も選択されていない場合はクリップボードの内容をペーストします。また、Dockのアプリアイコンを中央ボタンでクリックすると、新規ウインドウを開きます。";
+"A close button appears on the window under the pointer in Mission Control." = "Mission Controlで、ポインタの下にあるウインドウに“閉じる”ボタンを表示します。";
 
-/* Menu item to show about panel */
+/* No comment provided by engineer. */
+"A middle click pastes the selected text, or the contents of the Clipboard if nothing is selected. Middle-clicking an app icon in the Dock opens a new window." = "マウスの中央ボタンでクリックすると、選択したテキストをペーストします。何も選択されていない場合は、クリップボードの内容をペーストします。また、Dockのアプリアイコンをマウスの中央ボタンでクリックすると、新規ウインドウを開きます。";
+
+/* Menu item to show the About panel */
 "About SuperOpt" = "SuperOptについて";
 
-/* Category hint */
+/* Tooltip for a shortcut category */
 "Active only in browsers" = "ブラウザでのみ有効";
 
-/* Category hint */
+/* Tooltip for a shortcut category */
 "Active only in code editors" = "コードエディタでのみ有効";
 
-/* Category hint */
+/* Tooltip for a shortcut category */
 "Active only in terminal apps" = "ターミナルアプリでのみ有効";
 
-/* Category hint */
+/* Tooltip for a shortcut category */
 "Active only in the Finder" = "Finderでのみ有効";
 
-/* No comment provided by engineer. */
+/* Shortcut name: return the zoom level to 100% */
 "Actual Size" = "実際のサイズ";
 
 /* Open panel button for adding an app */
@@ -28,14 +31,14 @@
 /* Add button tooltip */
 "Add an app" = "アプリを追加";
 
-/* No comment provided by engineer. */
-"Add Bookmark" = "ブックマークに追加";
+/* Shortcut name: bookmark the current webpage */
+"Add Bookmark" = "ブックマークを追加";
 
-/* No comment provided by engineer. */
+/* Shortcut name: turn the selected text into a link */
 "Add Link" = "リンクを追加";
 
 /* No comment provided by engineer. */
-"An onscreen indicator appears when you turn Caps Lock on or off." = "Caps Lockをオン／オフにしたときに、画面上にインジケータを表示します。";
+"An onscreen indicator appears when you turn Caps Lock on or off." = "Caps Lockをオン/オフにしたときに、画面上にインジケータを表示します。";
 
 /* No comment provided by engineer. */
 "An onscreen row of dots appears when a display switches spaces." = "ディスプレイの操作スペースが切り替わったときに、画面上にドットを1列に表示します。";
@@ -43,8 +46,8 @@
 /* No comment provided by engineer. */
 "Apps" = "アプリ";
 
-/* No comment provided by engineer. */
-"Bold" = "太字";
+/* Shortcut name: make the selected text bold */
+"Bold" = "ボールド";
 
 /* Shortcut category */
 "Browsers" = "ブラウザ";
@@ -58,14 +61,14 @@
 /* No comment provided by engineer. */
 "Caps Lock indicator" = "Caps Lockインジケータ";
 
-/* OSD text when Caps Lock is turned off */
+/* Text shown on screen when Caps Lock is turned off */
 "Caps Lock Off" = "Caps Lockオフ";
 
-/* OSD text when Caps Lock is turned on */
+/* Text shown on screen when Caps Lock is turned on */
 "Caps Lock On" = "Caps Lockオン";
 
-/* No comment provided by engineer. */
-"Clear Browsing Data" = "閲覧履歴データを削除";
+/* Shortcut name: clear the browsing history and other site data */
+"Clear Browsing Data" = "閲覧データを消去";
 
 /* No comment provided by engineer. */
 "Click-through focus" = "クリックスルーフォーカス";
@@ -74,15 +77,12 @@
 "Clicking an inactive window brings it to the front and passes the click through to the item under the pointer." = "非アクティブなウインドウをクリックすると、そのウインドウが最前面に移動すると同時に、ポインタの下にある項目にもクリックが渡されます。";
 
 /* No comment provided by engineer. */
-"Clicking the green button expands the window to fill the desktop instead of entering full screen." = "緑色のボタンをクリックすると、フルスクリーンにすることなく、ウインドウがデスクトップ全体に広がります。";
+"Clicking the green button expands the window to fill the screen instead of entering full screen." = "緑色のボタンをクリックすると、フルスクリーンにするのではなく、ウインドウが画面全体に広がります。";
 
-/* No comment provided by engineer. */
-"Close buttons appear on windows in Mission Control." = "Mission Controlで表示されるウインドウに“閉じる”ボタンを表示します。";
-
-/* No comment provided by engineer. */
+/* Shortcut name: close the current tab */
 "Close Tab" = "タブを閉じる";
 
-/* No comment provided by engineer. */
+/* Shortcut name: close the current window */
 "Close Window" = "ウインドウを閉じる";
 
 /* No comment provided by engineer. */
@@ -91,44 +91,47 @@
 /* Shortcut category */
 "Code Editors" = "コードエディタ";
 
-/* No comment provided by engineer. */
+/* Shortcut name: open the code editor's command palette */
 "Command Palette" = "コマンドパレット";
 
-/* No comment provided by engineer. */
-"Comment or Uncomment" = "コメント／コメント解除";
+/* Shortcut name: comment out the selected lines of code, or uncomment them */
+"Comment or Uncomment" = "コメントアウト/コメント解除";
 
-/* No comment provided by engineer. */
+/* Shortcut name: confirm a dialog or submit a form */
 "Confirm" = "確認";
 
 /* Button to retry after granting permissions */
 "Continue" = "続ける";
 
 /* No comment provided by engineer. */
-"Control-scroll zooms in and out." = "Controlキーを押しながらスクロールすると、拡大／縮小できます。";
+"Control-scroll zooms in and out." = "Controlキーを押しながらスクロールすると、拡大/縮小できます。";
 
-/* No comment provided by engineer. */
+/* Shortcut name: copy the selection */
 "Copy" = "コピー";
 
-/* Category hint */
-"Copy, Paste, Undo, Find, and other essentials" = "コピー、ペースト、取り消す、検索などの基本操作";
+/* Tooltip for a shortcut category */
+"Copy, Paste, Undo, Find, and other essentials" = "コピー、ペースト、取り消し、検索などの基本操作";
 
-/* No comment provided by engineer. */
+/* Shortcut name: cut the selection */
 "Cut" = "カット";
 
 /* No comment provided by engineer. */
 "Cut and paste files in the Finder" = "Finderでのファイルのカットとペースト";
 
 /* No comment provided by engineer. */
-"Cut marks the selected files to be moved. Paste moves them to the current folder." = "“カット”で選択したファイルを移動対象としてマークし、“ペースト”で現在のフォルダに移動します。";
+"Cut marks the selected files to be moved. Paste moves them to the current folder." = "“カット”は、選択したファイルを移動対象としてマークします。“ペースト”は、そのファイルを現在のフォルダに移動します。";
 
 /* No comment provided by engineer. */
 "Dark menu bar" = "ダークメニューバー";
 
-/* No comment provided by engineer. */
+/* Shortcut name: delete the line the insertion point is on */
 "Delete Line" = "行を削除";
 
-/* No comment provided by engineer. */
-"Delete Word" = "前の単語を削除";
+/* Shortcut name: delete the word before the insertion point */
+"Delete Word Left" = "前の単語を削除";
+
+/* Shortcut name: delete the word after the insertion point */
+"Delete Word Right" = "次の単語を削除";
 
 /* Settings pane title */
 "Desktop" = "デスクトップ";
@@ -136,43 +139,43 @@
 /* No comment provided by engineer. */
 "Detect integrated terminals in code editors" = "コードエディタの統合ターミナルを検出";
 
-/* No comment provided by engineer. */
+/* Shortcut name: open the browser's developer tools */
 "Developer Tools" = "デベロッパツール";
 
 /* Permission name */
 "Device Control and Data Access" = "デバイスの制御とデータへのアクセス";
 
-/* No comment provided by engineer. */
+/* Shortcut name: duplicate the current line or selection */
 "Duplicate" = "複製";
 
 /* No comment provided by engineer. */
 "Dynamic Spaces" = "ダイナミック操作スペース";
 
-/* No comment provided by engineer. */
+/* Shortcut name: put the window into full screen */
 "Enter Full Screen" = "フルスクリーンにする";
 
 /* Settings pane title */
 "Excluded Apps" = "除外するアプリ";
 
-/* No comment provided by engineer. */
+/* Shortcut name: extend the selection one line down */
 "Extend Selection Down" = "選択範囲を下へ拡張";
 
-/* No comment provided by engineer. */
+/* Shortcut name: extend the selection one line up */
 "Extend Selection Up" = "選択範囲を上へ拡張";
 
 /* Shortcut category */
 "File" = "ファイル";
 
-/* No comment provided by engineer. */
+/* Shortcut name: open the find field */
 "Find" = "検索";
 
-/* No comment provided by engineer. */
+/* Shortcut name: open find and replace */
 "Find and Replace" = "検索と置換";
 
-/* No comment provided by engineer. */
+/* Shortcut name: go to the next search result */
 "Find Next" = "次を検索";
 
-/* No comment provided by engineer. */
+/* Shortcut name: go to the previous search result */
 "Find Previous" = "前を検索";
 
 /* Shortcut category */
@@ -181,23 +184,20 @@
 /* No comment provided by engineer. */
 "Finder position" = "Finderの位置";
 
-/* No comment provided by engineer. */
+/* Shortcut name: move keyboard focus to the browser's address bar */
 "Focus Address Bar" = "アドレスバーにフォーカス";
-
-/* No comment provided by engineer. */
-"Forward Delete Word" = "次の単語を削除";
 
 /* Shortcut category */
 "General" = "一般";
 
-/* No comment provided by engineer. */
+/* Shortcut name: open the Finder info window for the selection */
 "Get Info" = "情報を見る";
 
 /* About panel link text */
 "GitHub" = "GitHub";
 
 /* No comment provided by engineer. */
-"Green button fills the desktop" = "緑色のボタンでウインドウをデスクトップ全体に表示";
+"Green button fills the screen" = "緑色のボタンでウインドウを画面全体に表示";
 
 /* No comment provided by engineer. */
 "Home and End" = "HomeキーとEndキー";
@@ -205,7 +205,7 @@
 /* No comment provided by engineer. */
 "Hot corner" = "ホットコーナー";
 
-/* No comment provided by engineer. */
+/* Shortcut name: indent the selected lines */
 "Indent" = "インデント";
 
 /* Settings pane title */
@@ -214,20 +214,20 @@
 /* Permission name */
 "Input Monitoring" = "入力監視";
 
-/* No comment provided by engineer. */
+/* Shortcut name: insert a blank line above the current one */
 "Insert Line Above" = "行を上に挿入";
 
-/* No comment provided by engineer. */
-"Italic" = "斜体";
+/* Shortcut name: make the selected text italic */
+"Italic" = "イタリック";
 
 /* Settings pane title */
 "Keyboard" = "キーボード";
 
-/* No comment provided by engineer. */
-"Lock Screen" = "ロック画面";
+/* Shortcut name: lock the screen */
+"Lock Screen" = "画面をロック";
 
 /* No comment provided by engineer. */
-"Maps Linux keyboard shortcuts to their Mac equivalents." = "Linuxのキーボードショートカットを対応するMacのショートカットに割り当て直します。";
+"Maps Linux keyboard shortcuts to their macOS equivalents." = "Linuxのキーボードショートカットを、macOSの対応するショートカットに割り当て直します。";
 
 /* No comment provided by engineer. */
 "Menu Bar" = "メニューバー";
@@ -244,40 +244,37 @@
 /* No comment provided by engineer. */
 "Mouse" = "マウス";
 
-/* No comment provided by engineer. */
+/* Shortcut name: move the current line down one line */
 "Move Line Down" = "行を下へ移動";
 
-/* No comment provided by engineer. */
+/* Shortcut name: move the current line up one line */
 "Move Line Up" = "行を上へ移動";
 
-/* No comment provided by engineer. */
+/* Shortcut name: move the selected items to the Trash */
 "Move to Trash" = "ゴミ箱に入れる";
 
-/* No comment provided by engineer. */
+/* Shortcut name: move the insertion point one word to the left */
 "Move Word Left" = "前の単語へ移動";
 
-/* No comment provided by engineer. */
+/* Shortcut name: move the insertion point one word to the right */
 "Move Word Right" = "次の単語へ移動";
 
-/* No comment provided by engineer. */
-"Moving the pointer to the top-left corner of any screen opens Mission Control." = "ポインタをどの画面の左上隅に移動しても、Mission Controlが開きます。";
-
-/* No comment provided by engineer. */
+/* Scroll direction option, as in Trackpad settings */
 "Natural" = "ナチュラル";
 
-/* No comment provided by engineer. */
+/* Shortcut name: create a new document */
 "New" = "新規";
 
-/* No comment provided by engineer. */
+/* Shortcut name: open a new private browsing window */
 "New Private Window" = "新規プライベートウインドウ";
 
-/* No comment provided by engineer. */
+/* Shortcut name: open a new tab */
 "New Tab" = "新規タブ";
 
-/* No comment provided by engineer. */
+/* Shortcut name: open a new window */
 "New Window" = "新規ウインドウ";
 
-/* Category hint */
+/* Tooltip for a shortcut category */
 "New, Save, Print, and Quit" = "新規、保存、プリント、終了";
 
 /* Shown in place of an empty list of apps */
@@ -289,17 +286,17 @@
 /* Menu item for starting the app at login */
 "Open at Login" = "ログイン時に開く";
 
-/* Button to open Accessibility settings */
-"Open Device Control and Data Access settings" = "“デバイスの制御とデータへのアクセス”設定を開く";
+/* Button that opens the Device Control and Data Access pane of Privacy & Security settings */
+"Open Device Control and Data Access Settings" = "“デバイスの制御とデータへのアクセス”設定を開く";
 
-/* Button to open Input Monitoring settings */
-"Open Input Monitoring settings" = "“入力監視”設定を開く";
+/* Button that opens the Input Monitoring pane of Privacy & Security settings */
+"Open Input Monitoring Settings" = "“入力監視”設定を開く";
 
-/* Button to open login items settings */
-"Open Login Items & Extensions settings" = "“ログイン項目と機能拡張”設定を開く";
+/* Button that opens the Login Items & Extensions pane of System Settings */
+"Open Login Items & Extensions Settings" = "“ログイン項目と機能拡張”設定を開く";
 
 /* No comment provided by engineer. */
-"Option key" = "Optionキー";
+"Option Key" = "Optionキー";
 
 /* No comment provided by engineer. */
 "Option-1 through Option-9 open the corresponding app in the Dock." = "Option+1〜Option+9で、Dockにある対応するアプリを開きます。";
@@ -307,13 +304,10 @@
 /* No comment provided by engineer. */
 "Option-A opens the Apps view in Spotlight." = "Option+AでSpotlightのアプリ一覧が開きます。";
 
-/* No comment provided by engineer. */
-"Option-arrow keys tile, fill, or return windows to their previous size." = "Option+矢印キーで、ウインドウをタイル表示したり、デスクトップ全体に表示したり、前のサイズに戻したりできます。";
+/* Shortcut name: remove one level of indentation from the selected lines */
+"Outdent" = "インデントを減らす";
 
-/* No comment provided by engineer. */
-"Outdent" = "インデント解除";
-
-/* No comment provided by engineer. */
+/* Shortcut name: paste the contents of the Clipboard */
 "Paste" = "ペースト";
 
 /* Alert title when all permissions are granted */
@@ -323,24 +317,28 @@
 "Permissions Required" = "アクセス権が必要です";
 
 /* No comment provided by engineer. */
-"Pressing Option twice opens the Apps view in Spotlight." = "Optionキーを2回押すと、Spotlightのアプリ一覧が開きます。";
-
-/* No comment provided by engineer. */
 "Pressing the Option key opens Mission Control." = "Optionキーを押すと、Mission Controlが開きます。";
 
 /* No comment provided by engineer. */
+"Pressing the Option key twice opens the Apps view in Spotlight." = "Optionキーを2回押すと、Spotlightのアプリ一覧が開きます。";
+
+/* Shortcut name: print the document */
 "Print" = "プリント";
 
-/* Button to quit the app */
+/* No comment provided by engineer. */
+"Quickly moving the pointer to the top-left corner of any screen opens Mission Control." = "どの画面でも、左上隅にポインタをすばやく移動すると、Mission Controlが開きます。";
+
+/* Button to quit the app
+   Shortcut name: quit the app */
 "Quit" = "終了";
 
 /* Menu item to quit the app */
 "Quit SuperOpt" = "SuperOptを終了";
 
-/* No comment provided by engineer. */
+/* Shortcut name: redo the undone change */
 "Redo" = "やり直す";
 
-/* No comment provided by engineer. */
+/* Shortcut name: reload the webpage */
 "Reload" = "再読み込み";
 
 /* No comment provided by engineer. */
@@ -349,43 +347,43 @@
 /* Remove button tooltip */
 "Remove the selected app" = "選択したアプリをリストから削除";
 
-/* No comment provided by engineer. */
+/* Shortcut name: rename the selected item */
 "Rename" = "名称変更";
 
-/* No comment provided by engineer. */
-"Reopen Closed Tab" = "閉じたタブを開く";
+/* Shortcut name: reopen the tab that was closed last */
+"Reopen Closed Tab" = "閉じたタブを開き直す";
 
 /* Menu item to check and request permissions */
 "Request Permissions…" = "アクセス権を要求…";
 
-/* No comment provided by engineer. */
+/* Shortcut name: save the document */
 "Save" = "保存";
 
 /* No comment provided by engineer. */
 "Scroll to switch spaces" = "スクロールで操作スペースを切り替える";
 
 /* No comment provided by engineer. */
-"Scroll to zoom in browsers" = "ブラウザでスクロールして拡大／縮小";
+"Scroll to zoom in browsers" = "ブラウザでスクロールして拡大/縮小";
 
 /* No comment provided by engineer. */
-"Scrolling over the Apple menu moves that display to the next or previous space." = "Appleメニュー上でスクロールすると、そのディスプレイが前または次の操作スペースに切り替わります。";
+"Scrolling over the Apple menu switches that display to the next or previous space." = "Appleメニュー上でスクロールすると、そのディスプレイが前または次の操作スペースに切り替わります。";
 
-/* No comment provided by engineer. */
+/* Shortcut name: select everything */
 "Select All" = "すべてを選択";
 
 /* Open panel message */
 "Select the apps you want to exclude." = "除外するアプリを選択してください。";
 
-/* No comment provided by engineer. */
+/* Shortcut name: extend the selection one word to the left */
 "Select Word Left" = "選択範囲を前の単語へ拡張";
 
-/* No comment provided by engineer. */
+/* Shortcut name: extend the selection one word to the right */
 "Select Word Right" = "選択範囲を次の単語へ拡張";
 
-/* No comment provided by engineer. */
+/* Shortcut name: open the app's own settings */
 "Settings" = "設定";
 
-/* Menu item to open settings window */
+/* Menu item to open the settings window */
 "Settings…" = "設定…";
 
 /* No comment provided by engineer. */
@@ -394,17 +392,17 @@
 /* No comment provided by engineer. */
 "Shortcuts" = "ショートカット";
 
-/* No comment provided by engineer. */
+/* Shortcut name: show the browser's list of downloads */
 "Show Downloads" = "ダウンロードを表示";
 
-/* No comment provided by engineer. */
+/* Shortcut name: show the browsing history */
 "Show History" = "履歴を表示";
 
-/* No comment provided by engineer. */
-"Show or Hide Bookmarks Bar" = "ブックマークバーを表示／非表示";
+/* Shortcut name: toggle the browser's bookmarks bar */
+"Show or Hide Bookmarks Bar" = "ブックマークバーを表示/非表示";
 
 /* Spoken when the space changes */
-"Space %1$d of %2$d" = "操作スペース%2$d個中%1$d個目";
+"Space %1$d of %2$d" = "操作スペース%2$d個のうち%1$d個目";
 
 /* No comment provided by engineer. */
 "Space indicator" = "操作スペースインジケータ";
@@ -419,9 +417,9 @@
 "SuperOpt already has the permissions it needs." = "SuperOptには必要なアクセス権がすべて付与されています。";
 
 /* Alert body for missing permissions — %@ is the list of missing permissions; shared by both permission alerts, so it can't name a specific button */
-"SuperOpt needs the following:\n\n%@\n\nGrant access in Privacy & Security settings." = "SuperOptには以下のアクセス権が必要です。\n\n%@\n\n“プライバシーとセキュリティ”設定でアクセスを許可してください。";
+"SuperOpt needs the following permissions:\n\n%@\n\nGrant access in Privacy & Security settings." = "SuperOptには以下のアクセス権が必要です：\n\n%@\n\n“プライバシーとセキュリティ”設定でアクセスを許可してください。";
 
-/* Category hint */
+/* Tooltip for a shortcut category */
 "Tab and window management" = "タブとウインドウの管理";
 
 /* Shortcut category */
@@ -434,7 +432,7 @@
 "Text Editing" = "テキスト編集";
 
 /* No comment provided by engineer. */
-"The Finder takes this position in the Dock. Other apps shift to fill the gap." = "Dock内のこの位置はFinderに割り当てられ、ほかのアプリは空いた場所を埋めるように配置されます。";
+"The Finder takes this position in the Option-1 through Option-9 order. Other apps shift to fill the gap." = "Finderは、Option+1〜Option+9の順序でこの位置に配置されます。他のアプリは、空いた位置を埋めるように移動します。";
 
 /* No comment provided by engineer. */
 "The Home and End keys move the insertion point to the beginning or end of the line; Control-Home and Control-End move it to the beginning or end of the document." = "HomeキーとEndキーで挿入ポイントを行の先頭または末尾に移動します。Controlキーを押しながらHomeキーまたはEndキーを押すと、挿入ポイントが書類の先頭または末尾に移動します。";
@@ -443,9 +441,12 @@
 "The Menu key on Windows keyboards opens a shortcut menu." = "Windowsパソコン用のキーボードにあるメニューキーを押すと、ショートカットメニューが開きます。";
 
 /* No comment provided by engineer. */
-"Tile assist" = "タイルアシスト";
+"The Option-arrow keys tile a window to the left or right, make it fill the screen, or return it to its previous size." = "Optionキーを押しながら矢印キーを押すと、ウインドウを左または右にタイル表示したり、画面全体に表示したり、前のサイズに戻したりできます。";
 
 /* No comment provided by engineer. */
+"Tile assist" = "タイルアシスト";
+
+/* Scroll direction option; the inverse of Natural */
 "Traditional" = "従来型";
 
 /* No comment provided by engineer. */
@@ -455,7 +456,7 @@
 "Turn off SuperOpt in these apps" = "これらのアプリではSuperOptをオフにする";
 
 /* No comment provided by engineer. */
-"Turn off “Show menu bar background” in System Settings to use this feature." = "この機能を使用するには、“システム設定”で“メニューバーの背景を表示”をオフにしてください。";
+"Turn off “Show menu bar background” in Menu Bar settings to use this feature." = "この機能を使用するには、“メニューバー”設定で“メニューバーの背景を表示”をオフにしてください。";
 
 /* No comment provided by engineer. */
 "Type to search in Mission Control" = "Mission Controlで入力して検索";
@@ -463,29 +464,29 @@
 /* No comment provided by engineer. */
 "Typing in Mission Control closes it and opens Spotlight with what you typed." = "Mission Controlで入力すると、Mission Controlが閉じ、入力した内容でSpotlightが開きます。";
 
-/* No comment provided by engineer. */
-"Underline" = "下線";
+/* Shortcut name: underline the selected text */
+"Underline" = "アンダーライン";
 
-/* No comment provided by engineer. */
+/* Shortcut name: undo the last change */
 "Undo" = "取り消す";
 
-/* No comment provided by engineer. */
+/* Shortcut name: search for the selected text */
 "Use Selection for Find" = "選択部分を検索に使用";
 
 /* Shortcut category */
 "View" = "表示";
 
-/* No comment provided by engineer. */
+/* Shortcut name: view the webpage's HTML source */
 "View Source" = "ソースを表示";
 
 /* No comment provided by engineer. */
 "When you tile a window to the left or right, SuperOpt suggests windows to fill the other half." = "ウインドウを左または右にタイル表示すると、SuperOptは残りの半分を埋めるウインドウを提案します。";
 
 /* No comment provided by engineer. */
-"While you’re in Mission Control, SuperOpt keeps one desktop empty and removes other empty desktops." = "Mission Controlが開いている間は、SuperOptは空のデスクトップを1つ維持し、余分な空のデスクトップを削除します。";
+"While you’re in Mission Control, SuperOpt keeps one empty desktop and removes other empty desktops." = "Mission Controlを開いている間、SuperOptは空のデスクトップを1つ残し、他の空のデスクトップを削除します。";
 
 /* Toggle description */
-"While you’re using an app in this list, SuperOpt turns off every feature and dims its own menu bar icon." = "このリストにあるアプリを使用している間は、SuperOptのすべての機能がオフになり、SuperOptのメニューバーアイコンが暗く表示されます。";
+"While you’re using an app in this list, SuperOpt turns off every feature and dims its own menu bar icon." = "このリストにあるアプリを使用している間は、SuperOptはすべての機能をオフにし、メニューバーのアイコンを淡色表示にします。";
 
 /* No comment provided by engineer. */
 "Window tiling" = "ウインドウのタイル表示";
@@ -493,36 +494,36 @@
 /* No comment provided by engineer. */
 "Windows" = "ウインドウ";
 
-/* Category hint */
+/* Tooltip for a shortcut category */
 "Word-level editing and text formatting" = "単語単位の編集とテキストの書式設定";
 
-/* Alert body directing user to login items settings */
+/* Alert body directing the user to Login Items & Extensions settings */
 "You can manage login items in Login Items & Extensions settings." = "ログイン項目は“ログイン項目と機能拡張”設定で管理できます。";
 
-/* Category hint */
-"Zoom and full screen" = "拡大／縮小とフルスクリーン";
+/* Tooltip for a shortcut category */
+"Zoom and full screen" = "拡大/縮小とフルスクリーン";
 
-/* No comment provided by engineer. */
+/* Shortcut name: zoom in */
 "Zoom In" = "拡大";
 
-/* No comment provided by engineer. */
+/* Shortcut name: zoom out */
 "Zoom Out" = "縮小";
 
-/* No comment provided by engineer. */
+/* Picker option; keep the keycap symbols unchanged */
 "⌃X and ⌃V" = "⌃Xと⌃V";
 
-/* No comment provided by engineer. */
+/* Picker option; keep the keycap symbols unchanged */
 "⌘X and ⌘V" = "⌘Xと⌘V";
 
-/* No comment provided by engineer. */
+/* Row title; keep the keycap and arrow symbols unchanged */
 "⌥ → Mission Control" = "⌥ → Mission Control";
 
-/* No comment provided by engineer. */
+/* Row title; keep the keycap, digit range, and arrow unchanged */
 "⌥1–9 → apps in the Dock" = "⌥1〜9 → Dockのアプリ";
 
-/* No comment provided by engineer. */
+/* Row title; ⌥A is the Option-A key combo, keep it and the arrow unchanged */
 "⌥A → Apps" = "⌥A → アプリ";
 
-/* No comment provided by engineer. */
+/* Row title; keep the keycap and arrow symbols unchanged */
 "⌥⌥ → Apps" = "⌥⌥ → アプリ";
 

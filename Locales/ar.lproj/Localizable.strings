@@ -1,25 +1,28 @@
 /* No comment provided by engineer. */
-"A black bar appears behind the menu bar when a window fills the desktop." = "يظهر شريط أسود خلف شريط القوائم عندما تملأ النافذة سطح المكتب.";
+"A black bar appears behind the menu bar when a window fills the screen." = "يظهر شريط أسود خلف شريط القوائم عندما تملأ إحدى النوافذ الشاشة.";
 
 /* No comment provided by engineer. */
-"A middle click pastes the selected text, or the contents of the Clipboard if nothing is selected. Middle-clicking an app icon in the Dock opens a new window." = "يؤدي النقر بالزر الأوسط إلى لصق النص المحدد، أو محتويات الحافظة إذا لم يكن هناك نص محدد؛ والنقر بالزر الأوسط على أيقونة تطبيق في شريط الأيقونات يفتح نافذة جديدة.";
+"A close button appears on the window under the pointer in Mission Control." = "يظهر زر إغلاق على النافذة الموجودة أسفل المؤشر في إدارة المهام.";
 
-/* Menu item to show about panel */
+/* No comment provided by engineer. */
+"A middle click pastes the selected text, or the contents of the Clipboard if nothing is selected. Middle-clicking an app icon in the Dock opens a new window." = "يؤدي النقر بالزر الأوسط إلى لصق النص المحدد، أو محتويات الحافظة إذا لم يتم تحديد أي شيء. ويؤدي النقر بالزر الأوسط على أيقونة تطبيق في شريط الأيقونات إلى فتح نافذة جديدة.";
+
+/* Menu item to show the About panel */
 "About SuperOpt" = "حول SuperOpt";
 
-/* Category hint */
+/* Tooltip for a shortcut category */
 "Active only in browsers" = "تعمل فقط في المتصفحات";
 
-/* Category hint */
-"Active only in code editors" = "تعمل فقط في محررات الأكواد";
+/* Tooltip for a shortcut category */
+"Active only in code editors" = "تعمل فقط في محررات الرموز البرمجية";
 
-/* Category hint */
+/* Tooltip for a shortcut category */
 "Active only in terminal apps" = "تعمل فقط في تطبيقات الوحدة الطرفية";
 
-/* Category hint */
+/* Tooltip for a shortcut category */
 "Active only in the Finder" = "تعمل فقط في فايندر";
 
-/* No comment provided by engineer. */
+/* Shortcut name: return the zoom level to 100% */
 "Actual Size" = "الحجم الفعلي";
 
 /* Open panel button for adding an app */
@@ -28,10 +31,10 @@
 /* Add button tooltip */
 "Add an app" = "إضافة تطبيق";
 
-/* No comment provided by engineer. */
+/* Shortcut name: bookmark the current webpage */
 "Add Bookmark" = "إضافة إشارة مرجعية";
 
-/* No comment provided by engineer. */
+/* Shortcut name: turn the selected text into a link */
 "Add Link" = "إضافة رابط";
 
 /* No comment provided by engineer. */
@@ -43,8 +46,8 @@
 /* No comment provided by engineer. */
 "Apps" = "التطبيقات";
 
-/* No comment provided by engineer. */
-"Bold" = "غامق";
+/* Shortcut name: make the selected text bold */
+"Bold" = "عريض";
 
 /* Shortcut category */
 "Browsers" = "المتصفحات";
@@ -58,46 +61,43 @@
 /* No comment provided by engineer. */
 "Caps Lock indicator" = "مؤشر Caps Lock";
 
-/* OSD text when Caps Lock is turned off */
-"Caps Lock Off" = "‏Caps Lock قيد الإيقاف";
+/* Text shown on screen when Caps Lock is turned off */
+"Caps Lock Off" = "‏Caps Lock متوقف";
 
-/* OSD text when Caps Lock is turned on */
+/* Text shown on screen when Caps Lock is turned on */
 "Caps Lock On" = "‏Caps Lock قيد التشغيل";
 
-/* No comment provided by engineer. */
+/* Shortcut name: clear the browsing history and other site data */
 "Clear Browsing Data" = "مسح بيانات التصفح";
 
 /* No comment provided by engineer. */
 "Click-through focus" = "التركيز مع تمرير النقرة";
 
 /* No comment provided by engineer. */
-"Clicking an inactive window brings it to the front and passes the click through to the item under the pointer." = "يؤدي النقر على نافذة غير نشطة إلى إحضارها إلى الأمام وتمرير النقرة إلى العنصر الموجود تحت المؤشر.";
+"Clicking an inactive window brings it to the front and passes the click through to the item under the pointer." = "يؤدي النقر على نافذة غير نشطة إلى إحضارها إلى الأمام وتمرير النقرة إلى العنصر الموجود أسفل المؤشر.";
 
 /* No comment provided by engineer. */
-"Clicking the green button expands the window to fill the desktop instead of entering full screen." = "يؤدي النقر على الزر الأخضر إلى توسيع النافذة لملء سطح المكتب بدلًا من الدخول إلى وضع ملء الشاشة.";
+"Clicking the green button expands the window to fill the screen instead of entering full screen." = "يؤدي النقر على الزر الأخضر إلى توسيع النافذة لتملأ الشاشة بدلًا من الدخول إلى وضع ملء الشاشة.";
 
-/* No comment provided by engineer. */
-"Close buttons appear on windows in Mission Control." = "تظهر أزرار إغلاق على النوافذ في إدارة المهام.";
-
-/* No comment provided by engineer. */
+/* Shortcut name: close the current tab */
 "Close Tab" = "إغلاق علامة التبويب";
 
-/* No comment provided by engineer. */
+/* Shortcut name: close the current window */
 "Close Window" = "إغلاق النافذة";
 
 /* No comment provided by engineer. */
 "Close windows in Mission Control" = "إغلاق النوافذ في إدارة المهام";
 
 /* Shortcut category */
-"Code Editors" = "محررات الأكواد";
+"Code Editors" = "محررات الرموز البرمجية";
 
-/* No comment provided by engineer. */
+/* Shortcut name: open the code editor's command palette */
 "Command Palette" = "لوحة الأوامر";
 
-/* No comment provided by engineer. */
+/* Shortcut name: comment out the selected lines of code, or uncomment them */
 "Comment or Uncomment" = "تعليق أو إلغاء التعليق";
 
-/* No comment provided by engineer. */
+/* Shortcut name: confirm a dialog or submit a form */
 "Confirm" = "تأكيد";
 
 /* Button to retry after granting permissions */
@@ -106,13 +106,13 @@
 /* No comment provided by engineer. */
 "Control-scroll zooms in and out." = "يؤدي التمرير مع الضغط على مفتاح Control إلى التكبير والتصغير.";
 
-/* No comment provided by engineer. */
+/* Shortcut name: copy the selection */
 "Copy" = "نسخ";
 
-/* Category hint */
-"Copy, Paste, Undo, Find, and other essentials" = "نسخ، لصق، تراجع، بحث وأساسيات أخرى";
+/* Tooltip for a shortcut category */
+"Copy, Paste, Undo, Find, and other essentials" = "نسخ ولصق وتراجع وبحث وغير ذلك من الأساسيات";
 
-/* No comment provided by engineer. */
+/* Shortcut name: cut the selection */
 "Cut" = "قص";
 
 /* No comment provided by engineer. */
@@ -124,55 +124,58 @@
 /* No comment provided by engineer. */
 "Dark menu bar" = "شريط القوائم الداكن";
 
-/* No comment provided by engineer. */
+/* Shortcut name: delete the line the insertion point is on */
 "Delete Line" = "حذف السطر";
 
-/* No comment provided by engineer. */
-"Delete Word" = "حذف الكلمة السابقة";
+/* Shortcut name: delete the word before the insertion point */
+"Delete Word Left" = "حذف الكلمة على اليسار";
+
+/* Shortcut name: delete the word after the insertion point */
+"Delete Word Right" = "حذف الكلمة على اليمين";
 
 /* Settings pane title */
 "Desktop" = "سطح المكتب";
 
 /* No comment provided by engineer. */
-"Detect integrated terminals in code editors" = "اكتشاف الوحدات الطرفية المتكاملة في محررات الأكواد";
+"Detect integrated terminals in code editors" = "اكتشاف الوحدات الطرفية المتكاملة في محررات الرموز البرمجية";
 
-/* No comment provided by engineer. */
+/* Shortcut name: open the browser's developer tools */
 "Developer Tools" = "أدوات المطور";
 
 /* Permission name */
 "Device Control and Data Access" = "التحكم في الأجهزة والوصول إلى البيانات";
 
-/* No comment provided by engineer. */
+/* Shortcut name: duplicate the current line or selection */
 "Duplicate" = "تكرار";
 
 /* No comment provided by engineer. */
 "Dynamic Spaces" = "المساحات الديناميكية";
 
-/* No comment provided by engineer. */
+/* Shortcut name: put the window into full screen */
 "Enter Full Screen" = "الدخول إلى وضع ملء الشاشة";
 
 /* Settings pane title */
 "Excluded Apps" = "التطبيقات المستثناة";
 
-/* No comment provided by engineer. */
-"Extend Selection Down" = "توسيع التحديد إلى الأسفل";
+/* Shortcut name: extend the selection one line down */
+"Extend Selection Down" = "توسيع التحديد لأسفل";
 
-/* No comment provided by engineer. */
-"Extend Selection Up" = "توسيع التحديد إلى الأعلى";
+/* Shortcut name: extend the selection one line up */
+"Extend Selection Up" = "توسيع التحديد لأعلى";
 
 /* Shortcut category */
 "File" = "ملف";
 
-/* No comment provided by engineer. */
+/* Shortcut name: open the find field */
 "Find" = "بحث";
 
-/* No comment provided by engineer. */
+/* Shortcut name: open find and replace */
 "Find and Replace" = "بحث واستبدال";
 
-/* No comment provided by engineer. */
+/* Shortcut name: go to the next search result */
 "Find Next" = "بحث عن التالي";
 
-/* No comment provided by engineer. */
+/* Shortcut name: go to the previous search result */
 "Find Previous" = "بحث عن السابق";
 
 /* Shortcut category */
@@ -181,23 +184,20 @@
 /* No comment provided by engineer. */
 "Finder position" = "موضع فايندر";
 
-/* No comment provided by engineer. */
+/* Shortcut name: move keyboard focus to the browser's address bar */
 "Focus Address Bar" = "التركيز على شريط العناوين";
-
-/* No comment provided by engineer. */
-"Forward Delete Word" = "حذف الكلمة التالية";
 
 /* Shortcut category */
 "General" = "عام";
 
-/* No comment provided by engineer. */
-"Get Info" = "إحضار المعلومات";
+/* Shortcut name: open the Finder info window for the selection */
+"Get Info" = "الحصول على المعلومات";
 
 /* About panel link text */
 "GitHub" = "GitHub";
 
 /* No comment provided by engineer. */
-"Green button fills the desktop" = "الزر الأخضر يملأ سطح المكتب";
+"Green button fills the screen" = "الزر الأخضر يملأ الشاشة";
 
 /* No comment provided by engineer. */
 "Home and End" = "‏Home وEnd";
@@ -205,7 +205,7 @@
 /* No comment provided by engineer. */
 "Hot corner" = "الزاوية الفعالة";
 
-/* No comment provided by engineer. */
+/* Shortcut name: indent the selected lines */
 "Indent" = "مسافة بادئة";
 
 /* Settings pane title */
@@ -214,29 +214,29 @@
 /* Permission name */
 "Input Monitoring" = "مراقبة الإدخال";
 
-/* No comment provided by engineer. */
-"Insert Line Above" = "إدراج سطر أعلاه";
+/* Shortcut name: insert a blank line above the current one */
+"Insert Line Above" = "إدراج سطر أعلى السطر الحالي";
 
-/* No comment provided by engineer. */
+/* Shortcut name: make the selected text italic */
 "Italic" = "مائل";
 
 /* Settings pane title */
 "Keyboard" = "لوحة المفاتيح";
 
-/* No comment provided by engineer. */
+/* Shortcut name: lock the screen */
 "Lock Screen" = "قفل الشاشة";
 
 /* No comment provided by engineer. */
-"Maps Linux keyboard shortcuts to their Mac equivalents." = "يحوّل اختصارات لوحة مفاتيح Linux إلى مكافئاتها على Mac.";
+"Maps Linux keyboard shortcuts to their macOS equivalents." = "تحوِّل اختصارات لوحة مفاتيح Linux إلى ما يقابلها في macOS.";
 
 /* No comment provided by engineer. */
 "Menu Bar" = "شريط القوائم";
 
 /* No comment provided by engineer. */
-"Menu key → shortcut menu" = "مفتاح القائمة ← القائمة السياقية";
+"Menu key → shortcut menu" = "مفتاح القائمة ← قائمة الاختصارات";
 
 /* No comment provided by engineer. */
-"Middle-click paste" = "اللصق بالنقر الأوسط";
+"Middle-click paste" = "اللصق بالزر الأوسط";
 
 /* No comment provided by engineer. */
 "Mission Control" = "إدارة المهام";
@@ -244,41 +244,38 @@
 /* No comment provided by engineer. */
 "Mouse" = "الماوس";
 
-/* No comment provided by engineer. */
-"Move Line Down" = "نقل السطر للأسفل";
+/* Shortcut name: move the current line down one line */
+"Move Line Down" = "نقل السطر لأسفل";
 
-/* No comment provided by engineer. */
-"Move Line Up" = "نقل السطر للأعلى";
+/* Shortcut name: move the current line up one line */
+"Move Line Up" = "نقل السطر لأعلى";
 
-/* No comment provided by engineer. */
+/* Shortcut name: move the selected items to the Trash */
 "Move to Trash" = "نقل إلى سلة المهملات";
 
-/* No comment provided by engineer. */
-"Move Word Left" = "نقل نقطة الإدراج كلمة واحدة إلى اليسار";
+/* Shortcut name: move the insertion point one word to the left */
+"Move Word Left" = "نقل نقطة الإدراج كلمة إلى اليسار";
 
-/* No comment provided by engineer. */
-"Move Word Right" = "نقل نقطة الإدراج كلمة واحدة إلى اليمين";
+/* Shortcut name: move the insertion point one word to the right */
+"Move Word Right" = "نقل نقطة الإدراج كلمة إلى اليمين";
 
-/* No comment provided by engineer. */
-"Moving the pointer to the top-left corner of any screen opens Mission Control." = "يؤدي تحريك المؤشر إلى الزاوية العلوية اليسرى من أي شاشة إلى فتح إدارة المهام.";
-
-/* No comment provided by engineer. */
+/* Scroll direction option, as in Trackpad settings */
 "Natural" = "طبيعي";
 
-/* No comment provided by engineer. */
+/* Shortcut name: create a new document */
 "New" = "جديد";
 
-/* No comment provided by engineer. */
+/* Shortcut name: open a new private browsing window */
 "New Private Window" = "نافذة خاصة جديدة";
 
-/* No comment provided by engineer. */
+/* Shortcut name: open a new tab */
 "New Tab" = "علامة تبويب جديدة";
 
-/* No comment provided by engineer. */
+/* Shortcut name: open a new window */
 "New Window" = "نافذة جديدة";
 
-/* Category hint */
-"New, Save, Print, and Quit" = "جديد، حفظ، طباعة وإنهاء";
+/* Tooltip for a shortcut category */
+"New, Save, Print, and Quit" = "جديد وحفظ وطباعة وإنهاء";
 
 /* Shown in place of an empty list of apps */
 "No apps are excluded." = "لا توجد تطبيقات مستثناة.";
@@ -289,31 +286,28 @@
 /* Menu item for starting the app at login */
 "Open at Login" = "فتح عند الدخول";
 
-/* Button to open Accessibility settings */
-"Open Device Control and Data Access settings" = "فتح إعدادات التحكم في الأجهزة والوصول إلى البيانات";
+/* Button that opens the Device Control and Data Access pane of Privacy & Security settings */
+"Open Device Control and Data Access Settings" = "فتح إعدادات التحكم في الأجهزة والوصول إلى البيانات";
 
-/* Button to open Input Monitoring settings */
-"Open Input Monitoring settings" = "فتح إعدادات مراقبة الإدخال";
+/* Button that opens the Input Monitoring pane of Privacy & Security settings */
+"Open Input Monitoring Settings" = "فتح إعدادات مراقبة الإدخال";
 
-/* Button to open login items settings */
-"Open Login Items & Extensions settings" = "فتح إعدادات عناصر الدخول والملحقات";
-
-/* No comment provided by engineer. */
-"Option key" = "مفتاح Option";
+/* Button that opens the Login Items & Extensions pane of System Settings */
+"Open Login Items & Extensions Settings" = "فتح إعدادات عناصر الدخول والملحقات";
 
 /* No comment provided by engineer. */
-"Option-1 through Option-9 open the corresponding app in the Dock." = "يفتح كل مفتاح من Option-1 إلى Option-9 التطبيق المقابل له في شريط الأيقونات.";
+"Option Key" = "مفتاح Option";
+
+/* No comment provided by engineer. */
+"Option-1 through Option-9 open the corresponding app in the Dock." = "يفتح كل اختصار من Option-1 إلى Option-9 التطبيق المقابل له في شريط الأيقونات.";
 
 /* No comment provided by engineer. */
 "Option-A opens the Apps view in Spotlight." = "يفتح Option-A عرض التطبيقات في الباحث.";
 
-/* No comment provided by engineer. */
-"Option-arrow keys tile, fill, or return windows to their previous size." = "تؤدي مفاتيح الأسهم مع Option إلى تجانب النوافذ أو تعبئتها أو إعادتها إلى حجمها السابق.";
-
-/* No comment provided by engineer. */
+/* Shortcut name: remove one level of indentation from the selected lines */
 "Outdent" = "إلغاء المسافة البادئة";
 
-/* No comment provided by engineer. */
+/* Shortcut name: paste the contents of the Clipboard */
 "Paste" = "لصق";
 
 /* Alert title when all permissions are granted */
@@ -323,24 +317,28 @@
 "Permissions Required" = "الأذونات مطلوبة";
 
 /* No comment provided by engineer. */
-"Pressing Option twice opens the Apps view in Spotlight." = "الضغط على مفتاح Option مرتين يفتح عرض التطبيقات في الباحث.";
+"Pressing the Option key opens Mission Control." = "يؤدي الضغط على مفتاح Option إلى فتح إدارة المهام.";
 
 /* No comment provided by engineer. */
-"Pressing the Option key opens Mission Control." = "الضغط على مفتاح Option يفتح إدارة المهام.";
+"Pressing the Option key twice opens the Apps view in Spotlight." = "يؤدي الضغط على مفتاح Option مرتين إلى فتح عرض التطبيقات في الباحث.";
 
-/* No comment provided by engineer. */
+/* Shortcut name: print the document */
 "Print" = "طباعة";
 
-/* Button to quit the app */
+/* No comment provided by engineer. */
+"Quickly moving the pointer to the top-left corner of any screen opens Mission Control." = "يؤدي تحريك المؤشر بسرعة إلى الزاوية العلوية اليسرى من أي شاشة إلى فتح إدارة المهام.";
+
+/* Button to quit the app
+   Shortcut name: quit the app */
 "Quit" = "إنهاء";
 
 /* Menu item to quit the app */
 "Quit SuperOpt" = "إنهاء SuperOpt";
 
-/* No comment provided by engineer. */
+/* Shortcut name: redo the undone change */
 "Redo" = "إعادة";
 
-/* No comment provided by engineer. */
+/* Shortcut name: reload the webpage */
 "Reload" = "إعادة تحميل";
 
 /* No comment provided by engineer. */
@@ -349,43 +347,43 @@
 /* Remove button tooltip */
 "Remove the selected app" = "إزالة التطبيق المحدد";
 
-/* No comment provided by engineer. */
+/* Shortcut name: rename the selected item */
 "Rename" = "إعادة تسمية";
 
-/* No comment provided by engineer. */
-"Reopen Closed Tab" = "إعادة فتح علامة التبويب المغلقة";
+/* Shortcut name: reopen the tab that was closed last */
+"Reopen Closed Tab" = "إعادة فتح آخر علامة تبويب مغلقة";
 
 /* Menu item to check and request permissions */
 "Request Permissions…" = "طلب الأذونات…";
 
-/* No comment provided by engineer. */
+/* Shortcut name: save the document */
 "Save" = "حفظ";
 
 /* No comment provided by engineer. */
 "Scroll to switch spaces" = "التمرير للتبديل بين المساحات";
 
 /* No comment provided by engineer. */
-"Scroll to zoom in browsers" = "التمرير للتكبير/التصغير في المتصفحات";
+"Scroll to zoom in browsers" = "التمرير للتكبير والتصغير في المتصفحات";
 
 /* No comment provided by engineer. */
-"Scrolling over the Apple menu moves that display to the next or previous space." = "التمرير فوق قائمة Apple ينقل شاشة العرض إلى المساحة التالية أو السابقة.";
+"Scrolling over the Apple menu switches that display to the next or previous space." = "يؤدي التمرير فوق قائمة Apple إلى نقل تلك الشاشة إلى المساحة التالية أو السابقة.";
 
-/* No comment provided by engineer. */
+/* Shortcut name: select everything */
 "Select All" = "تحديد الكل";
 
 /* Open panel message */
 "Select the apps you want to exclude." = "حدد التطبيقات التي تريد استثناءها.";
 
-/* No comment provided by engineer. */
+/* Shortcut name: extend the selection one word to the left */
 "Select Word Left" = "تحديد كلمة إلى اليسار";
 
-/* No comment provided by engineer. */
+/* Shortcut name: extend the selection one word to the right */
 "Select Word Right" = "تحديد كلمة إلى اليمين";
 
-/* No comment provided by engineer. */
+/* Shortcut name: open the app's own settings */
 "Settings" = "الإعدادات";
 
-/* Menu item to open settings window */
+/* Menu item to open the settings window */
 "Settings…" = "الإعدادات…";
 
 /* No comment provided by engineer. */
@@ -394,13 +392,13 @@
 /* No comment provided by engineer. */
 "Shortcuts" = "الاختصارات";
 
-/* No comment provided by engineer. */
+/* Shortcut name: show the browser's list of downloads */
 "Show Downloads" = "إظهار التنزيلات";
 
-/* No comment provided by engineer. */
-"Show History" = "إظهار سجل التاريخ";
+/* Shortcut name: show the browsing history */
+"Show History" = "إظهار السجل";
 
-/* No comment provided by engineer. */
+/* Shortcut name: toggle the browser's bookmarks bar */
 "Show or Hide Bookmarks Bar" = "إظهار أو إخفاء شريط الإشارات المرجعية";
 
 /* Spoken when the space changes */
@@ -419,9 +417,9 @@
 "SuperOpt already has the permissions it needs." = "لدى SuperOpt بالفعل جميع الأذونات المطلوبة.";
 
 /* Alert body for missing permissions — %@ is the list of missing permissions; shared by both permission alerts, so it can't name a specific button */
-"SuperOpt needs the following:\n\n%@\n\nGrant access in Privacy & Security settings." = "يحتاج SuperOpt إلى ما يلي:\n\n%@\n\nامنح حق الوصول في إعدادات الخصوصية والأمن.";
+"SuperOpt needs the following permissions:\n\n%@\n\nGrant access in Privacy & Security settings." = "يحتاج SuperOpt إلى الأذونات التالية:\n\n%@\n\nامنح حق الوصول في إعدادات الخصوصية والأمن.";
 
-/* Category hint */
+/* Tooltip for a shortcut category */
 "Tab and window management" = "إدارة علامات التبويب والنوافذ";
 
 /* Shortcut category */
@@ -434,55 +432,58 @@
 "Text Editing" = "تحرير النصوص";
 
 /* No comment provided by engineer. */
-"The Finder takes this position in the Dock. Other apps shift to fill the gap." = "يشغل فايندر هذا الموضع في شريط الأيقونات؛ وتتحرك التطبيقات الأخرى لملء الفراغ.";
+"The Finder takes this position in the Option-1 through Option-9 order. Other apps shift to fill the gap." = "يحتل فايندر هذا الموضع في ترتيب Option-1 إلى Option-9. وتنتقل التطبيقات الأخرى لملء الفراغ.";
 
 /* No comment provided by engineer. */
 "The Home and End keys move the insertion point to the beginning or end of the line; Control-Home and Control-End move it to the beginning or end of the document." = "تنقل مفاتيح Home وEnd نقطة الإدراج إلى بداية السطر أو نهايته؛ وتنقلها مفاتيح Control-Home وControl-End إلى بداية المستند أو نهايته.";
 
 /* No comment provided by engineer. */
-"The Menu key on Windows keyboards opens a shortcut menu." = "يفتح مفتاح القائمة في لوحات مفاتيح Windows القائمة السياقية.";
+"The Menu key on Windows keyboards opens a shortcut menu." = "يفتح مفتاح القائمة في لوحات مفاتيح Windows قائمة الاختصارات.";
+
+/* No comment provided by engineer. */
+"The Option-arrow keys tile a window to the left or right, make it fill the screen, or return it to its previous size." = "تؤدي مفاتيح الأسهم مع مفتاح Option إلى تجانب النافذة إلى اليسار أو اليمين، أو جعلها تملأ الشاشة، أو إعادتها إلى حجمها السابق.";
 
 /* No comment provided by engineer. */
 "Tile assist" = "مساعد التجانب";
 
-/* No comment provided by engineer. */
+/* Scroll direction option; the inverse of Natural */
 "Traditional" = "تقليدي";
 
 /* No comment provided by engineer. */
-"Treats the integrated terminal in code editors such as Visual Studio Code and Cursor as a terminal app, so Control-C and similar shortcuts pass through unchanged." = "يعامل الوحدة الطرفية المتكاملة في محررات الأكواد مثل Visual Studio Code وCursor على أنها تطبيق وحدة طرفية، فتمر الاختصارات مثل Control-C دون تغيير.";
+"Treats the integrated terminal in code editors such as Visual Studio Code and Cursor as a terminal app, so Control-C and similar shortcuts pass through unchanged." = "يعامل الوحدة الطرفية المتكاملة في محررات الرموز البرمجية مثل Visual Studio Code وCursor على أنها تطبيق وحدة طرفية، فتمر الاختصارات مثل Control-C دون تغيير.";
 
 /* Toggle label */
 "Turn off SuperOpt in these apps" = "إيقاف تشغيل SuperOpt في هذه التطبيقات";
 
 /* No comment provided by engineer. */
-"Turn off “Show menu bar background” in System Settings to use this feature." = "أوقف تشغيل \"إظهار خلفية شريط القوائم\" في إعدادات النظام لاستخدام هذه الميزة.";
+"Turn off “Show menu bar background” in Menu Bar settings to use this feature." = "أوقف تشغيل \"إظهار خلفية شريط القوائم\" في إعدادات شريط القوائم لاستخدام هذه الميزة.";
 
 /* No comment provided by engineer. */
 "Type to search in Mission Control" = "الكتابة للبحث في إدارة المهام";
 
 /* No comment provided by engineer. */
-"Typing in Mission Control closes it and opens Spotlight with what you typed." = "الكتابة في إدارة المهام تُغلقها وتفتح الباحث بما كتبته.";
+"Typing in Mission Control closes it and opens Spotlight with what you typed." = "تؤدي الكتابة في إدارة المهام إلى إغلاقها وفتح الباحث بما كتبته.";
 
-/* No comment provided by engineer. */
+/* Shortcut name: underline the selected text */
 "Underline" = "تسطير";
 
-/* No comment provided by engineer. */
+/* Shortcut name: undo the last change */
 "Undo" = "تراجع";
 
-/* No comment provided by engineer. */
+/* Shortcut name: search for the selected text */
 "Use Selection for Find" = "استخدام التحديد للبحث";
 
 /* Shortcut category */
 "View" = "عرض";
 
-/* No comment provided by engineer. */
+/* Shortcut name: view the webpage's HTML source */
 "View Source" = "عرض المصدر";
 
 /* No comment provided by engineer. */
 "When you tile a window to the left or right, SuperOpt suggests windows to fill the other half." = "عند تجانب نافذة إلى اليسار أو اليمين، يقترح SuperOpt نوافذ لملء النصف الآخر.";
 
 /* No comment provided by engineer. */
-"While you’re in Mission Control, SuperOpt keeps one desktop empty and removes other empty desktops." = "أثناء وجودك في إدارة المهام، يحتفظ SuperOpt بسطح مكتب فارغ واحد ويزيل أسطح المكتب الفارغة الأخرى.";
+"While you’re in Mission Control, SuperOpt keeps one empty desktop and removes other empty desktops." = "أثناء وجودك في إدارة المهام، يحتفظ SuperOpt بسطح مكتب فارغ واحد ويزيل أسطح المكتب الفارغة الأخرى.";
 
 /* Toggle description */
 "While you’re using an app in this list, SuperOpt turns off every feature and dims its own menu bar icon." = "أثناء استخدامك أحد التطبيقات في هذه القائمة، يوقف SuperOpt تشغيل جميع ميزاته ويجعل أيقونته في شريط القوائم باهتة.";
@@ -493,36 +494,36 @@
 /* No comment provided by engineer. */
 "Windows" = "النوافذ";
 
-/* Category hint */
+/* Tooltip for a shortcut category */
 "Word-level editing and text formatting" = "تحرير على مستوى الكلمة وتنسيق النص";
 
-/* Alert body directing user to login items settings */
+/* Alert body directing the user to Login Items & Extensions settings */
 "You can manage login items in Login Items & Extensions settings." = "يمكنك إدارة عناصر الدخول في إعدادات عناصر الدخول والملحقات.";
 
-/* Category hint */
-"Zoom and full screen" = "تكبير وملء الشاشة";
+/* Tooltip for a shortcut category */
+"Zoom and full screen" = "التكبير والتصغير ووضع ملء الشاشة";
 
-/* No comment provided by engineer. */
+/* Shortcut name: zoom in */
 "Zoom In" = "تكبير";
 
-/* No comment provided by engineer. */
+/* Shortcut name: zoom out */
 "Zoom Out" = "تصغير";
 
-/* No comment provided by engineer. */
+/* Picker option; keep the keycap symbols unchanged */
 "⌃X and ⌃V" = "‏⌃X و⌃V";
 
-/* No comment provided by engineer. */
+/* Picker option; keep the keycap symbols unchanged */
 "⌘X and ⌘V" = "‏⌘X و⌘V";
 
-/* No comment provided by engineer. */
+/* Row title; keep the keycap and arrow symbols unchanged */
 "⌥ → Mission Control" = "‏⌥ ← إدارة المهام";
 
-/* No comment provided by engineer. */
+/* Row title; keep the keycap, digit range, and arrow unchanged */
 "⌥1–9 → apps in the Dock" = "‏⌥‎1–9‎ ← التطبيقات في شريط الأيقونات";
 
-/* No comment provided by engineer. */
+/* Row title; ⌥A is the Option-A key combo, keep it and the arrow unchanged */
 "⌥A → Apps" = "‏⌥A ← التطبيقات";
 
-/* No comment provided by engineer. */
+/* Row title; keep the keycap and arrow symbols unchanged */
 "⌥⌥ → Apps" = "‏⌥⌥ ← التطبيقات";
 
