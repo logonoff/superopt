@@ -8,6 +8,19 @@ final class DynamicSpacesHandler {
         case remove(UInt64)
     }
 
+    /// What a desktop holds. A desktop is vacant two ways, and the two are not
+    /// reclaimed in the same order. `empty` holds nothing. `windowlessApp` is the
+    /// home of a running app with no window open: the window server keeps the app's
+    /// window on the desktop it was closed or hidden on, so the app opens its next
+    /// window there. Removing such a desktop loses that, so it goes last.
+    enum Occupancy {
+        case occupied
+        case empty
+        case windowlessApp
+
+        var isVacant: Bool { self != .occupied }
+    }
+
     private struct Proposal: Equatable {
         let order: [UInt64]
         let current: UInt64
@@ -45,27 +58,33 @@ final class DynamicSpacesHandler {
     /// Only type 0 is a desktop. A full-screen or Split View Space (type 4)
     /// can occupy the last position but must never be selected for removal.
     /// A missing occupancy reading is unknown, so it cannot justify an action.
-    static func action(for display: ManagedDisplay, occupied: [UInt64: Bool]) -> Action? {
+    static func action(for display: ManagedDisplay, occupancy: [UInt64: Occupancy]) -> Action? {
         guard let last = display.spaceIDs.last, display.spaceTypes.count == display.spaceIDs.count,
               display.spaceTypes.allSatisfy({ $0 == 0 || $0 == 4 }),
               display.spaceIDs.indices.contains(display.currentIndex) else { return nil }
         let desktops = zip(display.spaceIDs, display.spaceTypes).filter { $0.1 == 0 }.map(\.0)
         let current = display.spaceIDs[display.currentIndex]
-        let currentIsEmpty = display.spaceTypes[display.currentIndex] == 0 && occupied[current] == false
+        let currentIsEmpty = display.spaceTypes[display.currentIndex] == 0
+            && occupancy[current]?.isVacant == true
         let spare = currentIsEmpty ? current : desktops.last
-        if let extra = desktops.last(where: { $0 != spare && occupied[$0] == false }) {
+        // A desktop a running app calls home goes only once nothing else is left to
+        // take, and within either rank the right-most goes first — Mission Control's
+        // highest-numbered desktop, which is the newest unless they have been reordered.
+        let removable = desktops.filter { $0 != spare }
+        if let extra = removable.last(where: { occupancy[$0] == .empty })
+            ?? removable.last(where: { occupancy[$0] == .windowlessApp }) {
             return .remove(extra)
         }
         if currentIsEmpty { return nil }
         if display.spaceTypes.last == 4 {
             // A full-screen Space trails the desktops, so the right-most
-            // desktop is the spare — empty, or a just-added one whose
+            // desktop is the spare — vacant, or a just-added one whose
             // occupancy is not readable yet (unknown reads count: a missing
             // reading cannot justify an action).
-            if let spare = desktops.last, occupied[spare] != true { return nil }
+            if let spare = desktops.last, occupancy[spare] != .occupied { return nil }
             return .add
         }
-        return occupied[last] == true ? .add : nil
+        return occupancy[last] == .occupied ? .add : nil
     }
 
     private func reconcile() {
@@ -89,7 +108,8 @@ final class DynamicSpacesHandler {
             else { continue }
             guard submittedOrder[key] != display.spaceIDs else { continue }
             submittedOrder.removeValue(forKey: key)
-            guard let action = Self.action(for: display, occupied: windows.occupancy(of: display)) else { continue }
+            guard let action = Self.action(for: display, occupancy: windows.occupancy(of: display))
+            else { continue }
             let proposal = Proposal(order: display.spaceIDs, current: display.spaceIDs[display.currentIndex],
                                     action: action)
             proposals[key] = proposal
@@ -140,43 +160,62 @@ private struct DesktopWindows {
         self.hiddenAppWindows = hiddenAppWindows
     }
 
-    /// What makes a desktop occupied: the windows Mission Control draws there, plus the
-    /// ones put away there that the user can bring back. The window server keeps a
-    /// window on its space after the app closes or hides it, so a desktop that draws
-    /// nothing still holds windows for as long as a background app that once had one
-    /// there keeps running. Nil when a query went unanswered — an unknown reading
-    /// rather than an empty desktop.
-    private func occupants(of space: UInt64) -> Set<CGWindowID>? {
-        guard let drawn = SpaceSwitcher.windows(on: space),
+    /// A desktop's windows: every one the space holds, and the subset the user can see
+    /// or bring back — the ones Mission Control draws there plus the ones put away
+    /// there. What is held but not reachable is what the window server keeps on the
+    /// space after the app closed or hid it.
+    private struct Contents {
+        let held: Set<CGWindowID>
+        let reachable: Set<CGWindowID>
+    }
+
+    /// Nil when a query went unanswered — an unknown reading rather than an empty desktop.
+    private func contents(of space: UInt64) -> Contents? {
+        guard let held = SpaceSwitcher.windows(on: space, tagged: SpaceSwitcher.WindowTag.any),
+              let drawn = SpaceSwitcher.windows(on: space),
               let minimized = SpaceSwitcher.windows(on: space, tagged: SpaceSwitcher.WindowTag.minimized),
               let hidden = SpaceSwitcher.windows(on: space, tagged: SpaceSwitcher.WindowTag.hidden)
         else { return nil }
-        return Set(drawn).union(minimized).union(hidden.filter(hiddenAppWindows.contains))
+        return Contents(held: Set(held), reachable: Set(drawn).union(minimized)
+            .union(hidden.filter(hiddenAppWindows.contains)))
     }
 
-    func occupancy(of display: ManagedDisplay) -> [UInt64: Bool] {
-        var result: [UInt64: Bool] = [:]
-        var members: [UInt64: Set<CGWindowID>] = [:]
+    /// What makes a desktop occupied: the windows Mission Control draws there, plus the
+    /// ones put away there that the user can bring back. A desktop holding only windows
+    /// the window server keeps for a running app that closed or hid them draws nothing,
+    /// so it is vacant — but it is that app's home, and ranks last for removal.
+    func occupancy(of display: ManagedDisplay) -> [UInt64: DynamicSpacesHandler.Occupancy] {
+        var result: [UInt64: DynamicSpacesHandler.Occupancy] = [:]
+        var members: [UInt64: Contents] = [:]
         for (id, kind) in zip(display.spaceIDs, display.spaceTypes) where kind == 0 {
-            if let windows = occupants(of: id) { members[id] = windows }
+            if let contents = contents(of: id) { members[id] = contents }
         }
         // Some apps are assigned to All Desktops through the Dock. Only windows
         // common to every desktop are safe to disregard, and only after reading
         // every membership list. A missing list cannot establish that a window is shared.
-        var shared: Set<CGWindowID> = []
-        if members.count > 1, members.count == display.spaceTypes.filter({ $0 == 0 }).count,
-           let first = members.values.first {
-            shared = members.values.reduce(first) { $0.intersection($1) }
-        }
-        for (id, windows) in members {
-            let local = windows.subtracting(shared)
+        let readEvery = members.count > 1
+            && members.count == display.spaceTypes.filter({ $0 == 0 }).count
+        let shared = readEvery ? Self.common(members.values.map(\.reachable)) : []
+        let sharedHeld = readEvery ? Self.common(members.values.map(\.held)) : []
+        for (id, contents) in members {
+            let local = contents.reachable.subtracting(shared)
             if !appWindows.isDisjoint(with: local) {
-                result[id] = true
+                result[id] = .occupied
             } else if known.isSuperset(of: local) {
-                result[id] = false
+                // A held window the user cannot reach is a running app's, left on the
+                // desktop its last window was open on. One this process cannot
+                // account for at all could be the same, so it counts the same way.
+                let leftovers = contents.held.subtracting(sharedHeld).subtracting(contents.reachable)
+                result[id] = appWindows.isDisjoint(with: leftovers)
+                    && known.isSuperset(of: leftovers) ? .empty : .windowlessApp
             }
         }
         return result
+    }
+
+    private static func common(_ sets: [Set<CGWindowID>]) -> Set<CGWindowID> {
+        guard let first = sets.first else { return [] }
+        return sets.dropFirst().reduce(first) { $0.intersection($1) }
     }
 }
 
@@ -243,7 +282,7 @@ private struct MissionControlStrip {
         case .remove(let id):
             guard let index = display.spaceIDs.firstIndex(of: id),
                   let windows = DesktopWindows(windowManagerPID: pid),
-                  DynamicSpacesHandler.action(for: display, occupied: windows.occupancy(of: display)) == action
+                  DynamicSpacesHandler.action(for: display, occupancy: windows.occupancy(of: display)) == action
             else { return false }
             target = buttons[index]
             command = "AXRemoveDesktop"

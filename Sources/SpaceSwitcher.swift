@@ -65,11 +65,14 @@ enum SpaceSwitcher {
     enum WindowTag {
         static let minimized: UInt64 = 1 << 60
         static let hidden: UInt64 = 1 << 39
+        /// Requires nothing, so the space answers with every window it holds, drawn or
+        /// not — including the ones it keeps for an app that closed or hid its own.
+        static let any: UInt64 = 0
     }
 
-    /// The windows drawn on a space, or — given a tag — the undrawn ones carrying it.
-    /// Nil when the window server did not answer. An empty array is an answer, and says
-    /// the space holds no such window.
+    /// The windows drawn on a space, or — given a tag — every window the space holds
+    /// that carries it. Nil when the window server did not answer. An empty array is an
+    /// answer, and says the space holds no such window.
     static func windows(on space: UInt64, tagged tag: UInt64? = nil) -> [CGWindowID]? {
         guard let connection, let copyWindows else { return nil }
         var required = tag ?? 0
