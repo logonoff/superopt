@@ -4,7 +4,7 @@
 </h1>
 
 [![GitHub Release](https://img.shields.io/github/v/release/logonoff/superopt?color=%23FBB040)](https://github.com/logonoff/superopt/releases/latest)
-[![WTFPL](http://www.wtfpl.net/wp-content/uploads/2012/12/wtfpl-badge-4.png)](http://www.wtfpl.net/)
+[![WTFPL](https://img.shields.io/github/license/logonoff/superopt)](http://www.wtfpl.net/)
 
 > [!WARNING]
 > Much of this code was written with AI assistance and hasn’t been thoroughly reviewed. Use at your own risk.
@@ -35,13 +35,13 @@ The Homebrew cask does this for you.
 
 ### Verification
 
-Releases are signed with a self-signed certificate (RSA-2048; CN=logonoff-SuperOpt-1) but not notarized (notarization requires a paid Apple Developer Program membership). For additional assurance:
+Releases are signed with a self-signed certificate (RSA-2048; CN=logonoff-SuperOpt-1) but not notarized. For additional assurance:
 
 - **[Build attestations](https://github.com/logonoff/superopt/attestations)**: Every release ZIP file has a GitHub build provenance attestation linking the artifact to the exact source commit and workflow run, so you can confirm that the binary was built from the published source code and hasn’t been tampered with since. Verify with `gh attestation verify SuperOpt.zip --repo logonoff/superopt`.
 - **[Immutable releases](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases)**: Release tags are never moved, and release assets are never replaced. The Homebrew cask pins a SHA-256 hash.
 - **Signed commits**: All commits to `main` are GPG-signed.
 
-The code-signing public key is available at [`codesign.pem`](https://logonoff.github.io/superopt/codesign.pem) (RSA-2048; SHA-256 of the file: `4fbb60bb36dee64f110fba20aa10b6e8092ef844390b5151228487bdbebbc86d`).
+The code-signing public key is available at [`codesign.pem`](./docs/codesign.pem).
 
 ## Features
 
