@@ -40,6 +40,54 @@ extension MissionControlCloseHandler {
         axRetries[wid] = retry
     }
 
+    /// Whether a window can be closed, answered once per Mission Control
+    /// session and cached. False also covers "not yet known": a read that did
+    /// not answer — the app busy, an AX timeout at the tick, a Spaces
+    /// transition during which no app answers at all — leaves the window out
+    /// of this tick and is retried on a later one, rather than being taken
+    /// for a structural answer.
+    func classify(wid: UInt32, pid: pid_t, own: Bool, at now: TimeInterval) -> Bool {
+        if own {
+            guard Self.ownWindow(wid)?.styleMask.contains(.closable) == true else {
+                unclosableWIDs.insert(wid)
+                return false
+            }
+            closableWIDs.insert(wid)
+            return true
+        }
+        guard now >= (axRetries[wid]?.nextProbe ?? 0) else { return false }
+        guard let axWin = KeyboardUtils.findAXWindow(pid: pid, windowID: wid) else {
+            noteAXFailure(wid, at: now)
+            return false
+        }
+        let (button, answered) = axCloseButtonRead(of: axWin)
+        guard answered else {
+            noteAXFailure(wid, at: now)
+            return false
+        }
+        axRetries.removeValue(forKey: wid)
+        guard let button, axIsEnabled(button) else {
+            unclosableWIDs.insert(wid)
+            return false
+        }
+        closableWIDs.insert(wid)
+        return true
+    }
+
+    /// The app's own window carrying a given window number. SuperOpt's
+    /// settings and About windows are ordinary closable windows, and Mission
+    /// Control draws them like any other, but the Accessibility API is the
+    /// wrong way to reach them: a process is not supported in addressing
+    /// itself through it, and the request would be serviced on the very main
+    /// thread that is blocked making it — the event tap's. AppKit answers
+    /// directly, and `performClose` is what the window's own close button
+    /// does, delegate veto and all. Every overlay this app puts on screen is
+    /// borderless and above layer 0, so neither the layer filter nor the
+    /// closable style mask lets one through as a target.
+    static func ownWindow(_ wid: UInt32) -> NSWindow? {
+        NSApp.windows.first { $0.windowNumber == Int(wid) }
+    }
+
     /// The window's close button, and whether the read that produced it
     /// answered at all. A read error is distinct from "no close button":
     /// an app that is merely busy must not be cached as a structural

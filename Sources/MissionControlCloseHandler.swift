@@ -34,10 +34,12 @@ class MissionControlCloseHandler {
     /// True while the follow tick is re-arming itself: `positionTimer` is nil for the
     /// duration of each tick, so it cannot answer "are we following?" on its own.
     private var following = false
-    private var unclosableWIDs: Set<UInt32> = []
-    private var closableWIDs: Set<UInt32> = []
+    /// What each window's classification came to, for the Mission Control
+    /// session. Written by the classifier in MissionControlCloseAX.swift,
+    /// along with `axRetries`.
+    var unclosableWIDs: Set<UInt32> = []
+    var closableWIDs: Set<UInt32> = []
     /// When each window whose AX reads go unanswered may be probed again.
-    /// Written by the retry policy in MissionControlCloseAX.swift.
     var axRetries: [UInt32: AXRetry] = [:]
 
     private static let buttonSize: CGFloat = 26
@@ -278,34 +280,13 @@ class MissionControlCloseHandler {
             guard let wid = info[kCGWindowNumber as String] as? UInt32,
                   let layer = info[kCGWindowLayer as String] as? Int, layer == 0,
                   let pid = info[kCGWindowOwnerPID as String] as? pid_t,
-                  pid != myPID, !unclosableWIDs.contains(wid)
+                  !unclosableWIDs.contains(wid)
             else { continue }
             guard let screenRect = liveRect(of: wid),
                   screenRect.width > 60, screenRect.height > 60 else { continue }
-            if !closableWIDs.contains(wid) {
-                guard now >= (axRetries[wid]?.nextProbe ?? 0) else { continue }
-                // A read that did not answer — the app busy, an AX timeout at
-                // the tick, a Spaces transition during which no app answers at
-                // all — is retried on later ticks rather than cached as a
-                // structural answer, with the retries spaced out so a window
-                // with no AX counterpart costs little.
-                guard let axWin = KeyboardUtils.findAXWindow(pid: pid, windowID: wid) else {
-                    noteAXFailure(wid, at: now)
-                    continue
-                }
-                let (btn, answered) = axCloseButtonRead(of: axWin)
-                guard answered else {
-                    noteAXFailure(wid, at: now)
-                    continue
-                }
-                axRetries.removeValue(forKey: wid)
-                if let btn, axIsEnabled(btn) {
-                    closableWIDs.insert(wid)
-                } else {
-                    unclosableWIDs.insert(wid)
-                    continue
-                }
-            }
+            guard closableWIDs.contains(wid)
+                || classify(wid: wid, pid: pid, own: pid == myPID, at: now)
+            else { continue }
             rects.append(WindowEntry(wid: wid, pid: pid, rect: screenRect))
         }
         windowRects = rects
@@ -337,9 +318,14 @@ class MissionControlCloseHandler {
     private func hideOverlay() { overlay?.close(); overlay = nil }
 
     private func closeWindow(pid: pid_t, windowID: UInt32) {
-        guard let win = KeyboardUtils.findAXWindow(pid: pid, windowID: windowID),
-              let btn = axCloseButtonRead(of: win).button else { return }
-        AXUIElementPerformAction(btn, kAXPressAction as CFString)
+        if pid == ProcessInfo.processInfo.processIdentifier {
+            guard let own = Self.ownWindow(windowID) else { return }
+            own.performClose(nil)
+        } else {
+            guard let win = KeyboardUtils.findAXWindow(pid: pid, windowID: windowID),
+                  let btn = axCloseButtonRead(of: win).button else { return }
+            AXUIElementPerformAction(btn, kAXPressAction as CFString)
+        }
         hoveredWID = 0; hideOverlay()
         closableWIDs.remove(windowID)
         windowRects.removeAll(where: { $0.wid == windowID })
