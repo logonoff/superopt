@@ -27,14 +27,32 @@ final class DynamicSpacesHandler {
         let action: Action
     }
 
+    /// A snapshot costs the event tap's own thread a window list walk and four window
+    /// server round trips per desktop — 4.0 ms median, 6.7 ms worst with Mission
+    /// Control steady, and ~40 ms for the one pass that lands inside its opening
+    /// transition (measured, sampled 250 ms apart; a tight loop reads about seven
+    /// times cheaper than that and is not the figure to pace against). A settled
+    /// strip is therefore sampled no faster than the monitor already ticks.
+    private static let settledInterval: TimeInterval = 0.24
+    /// While the strip still has something outstanding it is worth looking sooner.
+    /// Nothing here is frame-driven — the window server reports a desktop added or
+    /// removed 7 ms after the press, and the press itself returns in 0.1 ms
+    /// (measured) — so the rate answers to what a pass costs rather than to any
+    /// display's refresh rate: 2.5× the worst transition pass, 15× the worst settled
+    /// one, which holds this to a few per cent of the thread the event tap runs on.
+    private static let changingInterval: TimeInterval = 0.1
+
     private var previous: [String: Proposal] = [:]
     private var submittedOrder: [String: [UInt64]] = [:]
     private var queued: DispatchWorkItem?
+    private var followUp: Timer?
     private var nextCheck: TimeInterval = 0
 
     func reset() {
         queued?.cancel()
         queued = nil
+        followUp?.invalidate()
+        followUp = nil
         nextCheck = 0
         previous.removeAll()
         submittedOrder.removeAll()
@@ -45,7 +63,6 @@ final class DynamicSpacesHandler {
     func scheduleCheck() {
         let now = ProcessInfo.processInfo.systemUptime
         guard queued == nil, now >= nextCheck else { return }
-        nextCheck = now + 0.24
         let work = DispatchWorkItem { [weak self] in
             guard let self else { return }
             queued = nil
@@ -53,6 +70,24 @@ final class DynamicSpacesHandler {
         }
         queued = work
         DispatchQueue.main.async(execute: work)
+    }
+
+    /// Two readings have to agree before anything is pressed, and the strip changes
+    /// again under every press, so each desktop reclaimed costs two more snapshots.
+    /// Keep taking them at the faster rate until there is nothing outstanding.
+    private func pace(outstanding: Bool) {
+        nextCheck = ProcessInfo.processInfo.systemUptime + Self.settledInterval
+        guard outstanding else {
+            followUp?.invalidate()
+            followUp = nil
+            return
+        }
+        guard followUp == nil else { return }
+        followUp = Timer.scheduledTimer(
+            withTimeInterval: Self.changingInterval, repeats: true
+        ) { [weak self] _ in
+            MainActor.assumeIsolated { self?.reconcile() }
+        }
     }
 
     /// GNOME keeps two workspaces however empty the session is.
@@ -111,6 +146,8 @@ final class DynamicSpacesHandler {
     private func reconcile() {
         guard NSEvent.pressedMouseButtons == 0, let pid = MissionControlStrip.windowManagerPID,
               let windows = DesktopWindows(windowManagerPID: pid) else {
+            // A press in progress is the user mid-drag, which is over soon and leaves
+            // the strip changed, so keep looking at whatever rate was already set.
             previous.removeAll()
             return
         }
@@ -144,6 +181,7 @@ final class DynamicSpacesHandler {
             }
         }
         previous = proposals
+        pace(outstanding: !proposals.isEmpty || !submittedOrder.isEmpty)
     }
 }
 
