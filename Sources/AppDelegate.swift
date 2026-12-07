@@ -171,6 +171,11 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if !isEnabled("middleClickPasteEnabled") {
             middleClickPasteHandler.reset()
         }
+        // Same rule for the menu key's fallback right-click, which waits out a
+        // deadline before it is posted.
+        if !isEnabled("menuKeyRightClickEnabled") {
+            menuKeyHandler.reset()
+        }
     }
 
     // swiftlint:disable block_based_kvo
