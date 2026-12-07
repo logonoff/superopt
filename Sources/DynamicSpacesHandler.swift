@@ -55,36 +55,57 @@ final class DynamicSpacesHandler {
         DispatchQueue.main.async(execute: work)
     }
 
-    /// Only type 0 is a desktop. A full-screen or Split View Space (type 4)
-    /// can occupy the last position but must never be selected for removal.
-    /// A missing occupancy reading is unknown, so it cannot justify an action.
+    /// GNOME keeps two workspaces however empty the session is.
+    private static let minimumDesktops = 2
+
+    /// One step toward the layout GNOME's dynamic workspaces settle on in a single
+    /// pass: a vacant desktop at the end of the strip, at least `minimumDesktops` of
+    /// them, the active desktop kept whether or not it is vacant, and every other
+    /// vacant desktop reclaimed. A desktop is added before any is removed.
+    ///
+    /// Only type 0 is a desktop. A full-screen or Split View Space (type 4) has no
+    /// counterpart under GNOME: it is not a workspace, it is passed over when reading
+    /// the strip, and it is never selected for removal. A missing occupancy reading
+    /// is unknown, so it cannot justify an action.
     static func action(for display: ManagedDisplay, occupancy: [UInt64: Occupancy]) -> Action? {
-        guard let last = display.spaceIDs.last, display.spaceTypes.count == display.spaceIDs.count,
+        guard display.spaceTypes.count == display.spaceIDs.count,
               display.spaceTypes.allSatisfy({ $0 == 0 || $0 == 4 }),
               display.spaceIDs.indices.contains(display.currentIndex) else { return nil }
         let desktops = zip(display.spaceIDs, display.spaceTypes).filter { $0.1 == 0 }.map(\.0)
-        let current = display.spaceIDs[display.currentIndex]
-        let currentIsEmpty = display.spaceTypes[display.currentIndex] == 0
-            && occupancy[current]?.isVacant == true
-        let spare = currentIsEmpty ? current : desktops.last
-        // A desktop a running app calls home goes only once nothing else is left to
-        // take, and within either rank the right-most goes first — Mission Control's
-        // highest-numbered desktop, which is the newest unless they have been reordered.
-        let removable = desktops.filter { $0 != spare }
-        if let extra = removable.last(where: { occupancy[$0] == .empty })
-            ?? removable.last(where: { occupancy[$0] == .windowlessApp }) {
-            return .remove(extra)
+        // A strip of nothing but full-screen Spaces is not a session with no
+        // workspaces, which is all the minimum above speaks to. Leave it alone.
+        guard let last = desktops.last else { return nil }
+        if occupancy[last] == .occupied { return .add }
+        if desktops.count < minimumDesktops { return .add }
+        // The spare is the *first* desktop of the vacant run trailing the last
+        // occupied one, so a vacant desktop further left is reclaimed rather than
+        // kept. Which member of that run survives moves nothing,
+        // which is the room left for preferring a windowless app's home over an empty
+        // desktop. A desktop that did not answer cannot be shown to be in the run, so
+        // it bounds the run the way an occupied one does.
+        let held = desktops.lastIndex { occupancy[$0]?.isVacant != true }
+        let trailing = desktops[(held.map { $0 + 1 } ?? 0)...]
+        guard desktops.count > minimumDesktops, let first = trailing.first else { return nil }
+        // The active desktop is kept as well, and unlike the spare it is kept where
+        // it is rather than standing in for it. When the active desktop is itself in
+        // the run, the two are separate survivors only while the spare stays to its
+        // left — choose further right and the run collapses onto the active desktop
+        // as the rest go, a desktop short. Left of it, and off the run entirely, the
+        // choice is free.
+        let active = display.spaceIDs[display.currentIndex]
+        let candidates: ArraySlice<UInt64>
+        if let position = trailing.firstIndex(of: active) {
+            candidates = position == trailing.startIndex ? trailing.prefix(1) : trailing[..<position]
+        } else {
+            candidates = trailing
         }
-        if currentIsEmpty { return nil }
-        if display.spaceTypes.last == 4 {
-            // A full-screen Space trails the desktops, so the right-most
-            // desktop is the spare — vacant, or a just-added one whose
-            // occupancy is not readable yet (unknown reads count: a missing
-            // reading cannot justify an action).
-            if let spare = desktops.last, occupancy[spare] != .occupied { return nil }
-            return .add
+        let spare = candidates.first { occupancy[$0] == .windowlessApp } ?? first
+        let removable = desktops.filter {
+            $0 != spare && $0 != active && occupancy[$0]?.isVacant == true
         }
-        return occupancy[last] == .occupied ? .add : nil
+        // Order among the doomed changes nothing about where the strip ends up, so a
+        // windowless app's home goes last here too, and the right-most goes first.
+        return (removable.last { occupancy[$0] == .empty } ?? removable.last).map(Action.remove)
     }
 
     private func reconcile() {
