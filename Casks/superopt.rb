@@ -1,6 +1,6 @@
 cask "superopt" do
-  version "27.2.1"
-  sha256 "875609b51c604fad7d4675dc9351dc36971bb27b41bcf23e7ad016bea3db9a6a"
+  version "27.2.2"
+  sha256 "cf29017af39f677442f99f9efd5cca83cb1f0a531fd03759adc833eb26cc2121"
 
   url "https://github.com/logonoff/superopt/releases/download/#{version}/SuperOpt.zip"
   name "SuperOpt"
