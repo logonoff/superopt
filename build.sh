@@ -7,7 +7,7 @@ APP_BUNDLE="$BUILD_DIR/$APP_NAME.app"
 
 # Must match LSMinimumSystemVersion in Info.plist and actool's
 # --minimum-deployment-target below.
-DEPLOYMENT_TARGET="27.0"
+DEPLOYMENT_TARGET="27.3"
 
 # Load signing identity from .env if present (CODESIGN_IDENTITY="Your Certificate Name")
 if [ -f .env ]; then

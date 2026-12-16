@@ -142,9 +142,6 @@
 /* Shortcut name: open the browser's developer tools */
 "Developer Tools" = "Инструменты разработчика";
 
-/* Permission name */
-"Device Control and Data Access" = "Управление устройством и доступ к данным";
-
 /* Shortcut name: duplicate the current line or selection */
 "Duplicate" = "Дублировать";
 
@@ -286,14 +283,14 @@
 /* Menu item for starting the app at login */
 "Open at Login" = "Открывать при входе";
 
-/* Button that opens the Device Control and Data Access pane of Privacy & Security settings */
-"Open Device Control and Data Access Settings" = "Открыть раздел «Управление устройством и доступ к данным»";
-
 /* Button that opens the Input Monitoring pane of Privacy & Security settings */
 "Open Input Monitoring Settings" = "Открыть раздел «Мониторинг ввода»";
 
 /* Button that opens the Login Items & Extensions pane of System Settings */
 "Open Login Items & Extensions Settings" = "Открыть раздел «Объекты входа и расширения»";
+
+/* Button that opens the System & App Protection Override pane of Privacy & Security settings */
+"Open System & App Protection Override Settings" = "Открыть раздел «Обход защиты системы и приложений»";
 
 /* No comment provided by engineer. */
 "Option Key" = "Клавиша Option";
@@ -418,6 +415,9 @@
 
 /* Alert body for missing permissions — %@ is the list of missing permissions; shared by both permission alerts, so it can't name a specific button */
 "SuperOpt needs the following permissions:\n\n%@\n\nGrant access in Privacy & Security settings." = "SuperOpt требуются следующие разрешения:\n\n%@\n\nПредоставьте доступ в разделе «Конфиденциальность и безопасность» Системных настроек.";
+
+/* Permission name */
+"System & App Protection Override" = "Обход защиты системы и приложений";
 
 /* Tooltip for a shortcut category */
 "Tab and window management" = "Управление вкладками и окнами";

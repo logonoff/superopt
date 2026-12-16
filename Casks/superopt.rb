@@ -24,7 +24,7 @@ cask "superopt" do
 
   caveats <<~EOS
     SuperOpt requires two permissions:
-      Device Control and Data Access
+      System & App Protection Override
       Input Monitoring
     The first time you open SuperOpt, turn both on in System Settings > Privacy & Security.
 

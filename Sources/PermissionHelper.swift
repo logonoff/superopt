@@ -19,12 +19,16 @@ class PermissionHelper {
         return check(1) == 0 // kIOHIDRequestTypeListenEvent = 1, 0 = granted
     }
 
+    // Privacy_Accessibility still names the pane macOS 27.3 renamed to
+    // "System & App Protection Override" — the anchor did not change with the title.
+    private static let accessibilityURL =
+        "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"
     private static let inputMonitoringURL =
         "x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent"
 
     private static var openAccessibilityTitle: String {
-        NSLocalizedString("Open Device Control and Data Access Settings",
-                          comment: "Button that opens the Device Control and Data Access "
+        NSLocalizedString("Open System & App Protection Override Settings",
+                          comment: "Button that opens the System & App Protection Override "
                               + "pane of Privacy & Security settings")
     }
     private static var openInputMonitoringTitle: String {
@@ -44,7 +48,7 @@ class PermissionHelper {
         var names: [String] {
             var names: [String] = []
             if accessibility {
-                names.append(NSLocalizedString("Device Control and Data Access", comment: "Permission name"))
+                names.append(NSLocalizedString("System & App Protection Override", comment: "Permission name"))
             }
             if inputMonitoring {
                 names.append(NSLocalizedString("Input Monitoring", comment: "Permission name"))
@@ -75,12 +79,19 @@ class PermissionHelper {
         return String(format: format, missing.joined(separator: ", "))
     }
 
-    private func openAccessibilityPrompt() {
-        AXIsProcessTrustedWithOptions([kAXTrustedCheckOptionPrompt.takeUnretainedValue(): true] as CFDictionary)
+    private func openSettings(_ urlString: String) {
+        if let url = URL(string: urlString) { NSWorkspace.shared.open(url) }
+    }
+
+    /// Opens the pane rather than asking for the system prompt:
+    /// `AXIsProcessTrustedWithOptions`' prompt option is a no-op for this app on
+    /// macOS 27.3, leaving the button with nothing to show.
+    private func openAccessibility() {
+        openSettings(PermissionHelper.accessibilityURL)
     }
 
     private func openInputMonitoring() {
-        if let url = URL(string: PermissionHelper.inputMonitoringURL) { NSWorkspace.shared.open(url) }
+        openSettings(PermissionHelper.inputMonitoringURL)
     }
 
     func requestPermissions() {
@@ -112,7 +123,7 @@ class PermissionHelper {
         var buttonIndex = 0
         if missing.accessibility {
             if response == NSApplication.ModalResponse(rawValue: 1000 + buttonIndex) {
-                openAccessibilityPrompt(); return
+                openAccessibility(); return
             }
             buttonIndex += 1
         }
@@ -208,7 +219,7 @@ class PermissionHelper {
             var buttonIndex = 1
             if missing.accessibility {
                 if response == NSApplication.ModalResponse(rawValue: 1000 + buttonIndex) {
-                    openAccessibilityPrompt(); continue
+                    openAccessibility(); continue
                 }
                 buttonIndex += 1
             }

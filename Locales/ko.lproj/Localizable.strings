@@ -142,9 +142,6 @@
 /* Shortcut name: open the browser's developer tools */
 "Developer Tools" = "개발자 도구";
 
-/* Permission name */
-"Device Control and Data Access" = "기기 제어 및 데이터 접근";
-
 /* Shortcut name: duplicate the current line or selection */
 "Duplicate" = "복제";
 
@@ -286,14 +283,14 @@
 /* Menu item for starting the app at login */
 "Open at Login" = "로그인 시 열기";
 
-/* Button that opens the Device Control and Data Access pane of Privacy & Security settings */
-"Open Device Control and Data Access Settings" = "기기 제어 및 데이터 접근 설정 열기";
-
 /* Button that opens the Input Monitoring pane of Privacy & Security settings */
 "Open Input Monitoring Settings" = "입력 모니터링 설정 열기";
 
 /* Button that opens the Login Items & Extensions pane of System Settings */
 "Open Login Items & Extensions Settings" = "로그인 항목 및 확장 프로그램 설정 열기";
+
+/* Button that opens the System & App Protection Override pane of Privacy & Security settings */
+"Open System & App Protection Override Settings" = "‘시스템 및 앱 보호 기능 오버라이드’ 설정 열기";
 
 /* No comment provided by engineer. */
 "Option Key" = "Option 키";
@@ -418,6 +415,9 @@
 
 /* Alert body for missing permissions — %@ is the list of missing permissions; shared by both permission alerts, so it can't name a specific button */
 "SuperOpt needs the following permissions:\n\n%@\n\nGrant access in Privacy & Security settings." = "SuperOpt에 다음과 같은 권한이 필요합니다:\n\n%@\n\n개인정보 보호 및 보안 설정에서 접근을 허용하십시오.";
+
+/* Permission name */
+"System & App Protection Override" = "시스템 및 앱 보호 기능 오버라이드";
 
 /* Tooltip for a shortcut category */
 "Tab and window management" = "탭 및 윈도우 관리";

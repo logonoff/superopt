@@ -9,7 +9,7 @@
 > [!WARNING]
 > Much of this code was written with AI assistance and hasn’t been thoroughly reviewed. Use at your own risk.
 
-A macOS menu bar app that brings GNOME desktop muscle memory to the Mac. Requires macOS 27 Golden Gate or later.
+A macOS menu bar app that brings GNOME desktop muscle memory to the Mac. Requires macOS Golden Gate 27.3 or later.
 
 ## Install
 
@@ -107,7 +107,7 @@ Requires Xcode 27 or later, which includes the macOS 27 SDK. macOS changes app b
 
 SuperOpt requires two permissions in Privacy & Security settings:
 
-- **Device Control and Data Access**: sending keystrokes and controlling windows
+- **System & App Protection Override**: sending keystrokes and controlling windows
 - **Input Monitoring**: watching keyboard and mouse input in any app
 
 To check for missing permissions and open the relevant settings pane, click the SuperOpt icon in the menu bar and choose Request Permissions.

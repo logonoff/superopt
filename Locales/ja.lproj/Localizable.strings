@@ -142,9 +142,6 @@
 /* Shortcut name: open the browser's developer tools */
 "Developer Tools" = "デベロッパツール";
 
-/* Permission name */
-"Device Control and Data Access" = "デバイスの制御とデータへのアクセス";
-
 /* Shortcut name: duplicate the current line or selection */
 "Duplicate" = "複製";
 
@@ -286,14 +283,14 @@
 /* Menu item for starting the app at login */
 "Open at Login" = "ログイン時に開く";
 
-/* Button that opens the Device Control and Data Access pane of Privacy & Security settings */
-"Open Device Control and Data Access Settings" = "“デバイスの制御とデータへのアクセス”設定を開く";
-
 /* Button that opens the Input Monitoring pane of Privacy & Security settings */
 "Open Input Monitoring Settings" = "“入力監視”設定を開く";
 
 /* Button that opens the Login Items & Extensions pane of System Settings */
 "Open Login Items & Extensions Settings" = "“ログイン項目と機能拡張”設定を開く";
+
+/* Button that opens the System & App Protection Override pane of Privacy & Security settings */
+"Open System & App Protection Override Settings" = "“システムとアプリの保護の上書き”設定を開く";
 
 /* No comment provided by engineer. */
 "Option Key" = "Optionキー";
@@ -418,6 +415,9 @@
 
 /* Alert body for missing permissions — %@ is the list of missing permissions; shared by both permission alerts, so it can't name a specific button */
 "SuperOpt needs the following permissions:\n\n%@\n\nGrant access in Privacy & Security settings." = "SuperOptには以下のアクセス権が必要です：\n\n%@\n\n“プライバシーとセキュリティ”設定でアクセスを許可してください。";
+
+/* Permission name */
+"System & App Protection Override" = "システムとアプリの保護の上書き";
 
 /* Tooltip for a shortcut category */
 "Tab and window management" = "タブとウインドウの管理";

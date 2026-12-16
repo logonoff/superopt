@@ -142,9 +142,6 @@
 /* Shortcut name: open the browser's developer tools */
 "Developer Tools" = "Strumenti per sviluppatori";
 
-/* Permission name */
-"Device Control and Data Access" = "Controllo del dispositivo e accesso ai dati";
-
 /* Shortcut name: duplicate the current line or selection */
 "Duplicate" = "Duplica";
 
@@ -286,14 +283,14 @@
 /* Menu item for starting the app at login */
 "Open at Login" = "Apri al login";
 
-/* Button that opens the Device Control and Data Access pane of Privacy & Security settings */
-"Open Device Control and Data Access Settings" = "Apri le impostazioni “Controllo del dispositivo e accesso ai dati”";
-
 /* Button that opens the Input Monitoring pane of Privacy & Security settings */
 "Open Input Monitoring Settings" = "Apri le impostazioni “Monitoraggio input”";
 
 /* Button that opens the Login Items & Extensions pane of System Settings */
 "Open Login Items & Extensions Settings" = "Apri le impostazioni “Elementi login ed estensioni”";
+
+/* Button that opens the System & App Protection Override pane of Privacy & Security settings */
+"Open System & App Protection Override Settings" = "Apri le impostazioni “Ignora protezioni di sistema e app”";
 
 /* No comment provided by engineer. */
 "Option Key" = "Tasto Opzione";
@@ -418,6 +415,9 @@
 
 /* Alert body for missing permissions — %@ is the list of missing permissions; shared by both permission alerts, so it can't name a specific button */
 "SuperOpt needs the following permissions:\n\n%@\n\nGrant access in Privacy & Security settings." = "SuperOpt richiede le autorizzazioni seguenti:\n\n%@\n\nConcedi l’accesso nelle impostazioni “Privacy e sicurezza”.";
+
+/* Permission name */
+"System & App Protection Override" = "Ignora protezioni di sistema e app";
 
 /* Tooltip for a shortcut category */
 "Tab and window management" = "Gestione pannelli e finestre";
