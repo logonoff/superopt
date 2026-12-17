@@ -4,7 +4,7 @@ cask "superopt" do
 
   url "https://github.com/logonoff/superopt/releases/download/#{version}/SuperOpt.zip"
   name "SuperOpt"
-  desc "Menu bar app that brings GNOME desktop behavior to macOS"
+  desc "Menu bar app that adds GNOME hot corners, keyboard shortcuts, and tiling"
   homepage "https://logonoff.co/superopt"
 
   livecheck do
@@ -19,6 +19,8 @@ cask "superopt" do
   postflight_steps do
     run "/usr/bin/xattr", args: ["-rd", "com.apple.quarantine", "{{appdir}}/SuperOpt.app"]
   end
+
+  uninstall quit: "co.logonoff.superopt"
 
   zap trash: "~/Library/Preferences/co.logonoff.superopt.plist"
 
