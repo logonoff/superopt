@@ -27,7 +27,6 @@ struct ExcludedAppsList: NSViewRepresentable {
         table.dataSource = context.coordinator
         table.delegate = context.coordinator
         table.rowHeight = 24
-        table.usesAlternatingRowBackgroundColors = true
         // .plain, as in the shortcut tree: the default .automatic resolves to
         // a tighter leading inset than an AppKit list of icon rows wants.
         table.style = .plain
@@ -52,6 +51,11 @@ struct ExcludedAppsList: NSViewRepresentable {
         let scroll = NSScrollView()
         scroll.documentView = table
         scroll.hasVerticalScroller = true
+        // No scroller for a list that does not scroll. With "Show scroll
+        // bars" on its default of Automatic and a mouse attached, the
+        // scroller is the legacy always-visible kind, so an empty list drew a
+        // full-length knob beside the placeholder with nothing to scroll.
+        scroll.autohidesScrollers = true
         scroll.borderType = .noBorder
         return scroll
     }
@@ -91,6 +95,14 @@ struct ExcludedAppsList: NSViewRepresentable {
         func apply(apps: [ExcludedApp], selection: Set<String>) {
             guard let table else { return }
             let identifiers = apps.map(\.id)
+            // An empty list draws no stripes. AppKit alternates across the
+            // whole clip view rather than stopping at the last row, so with
+            // nothing in the list the banding is decoration behind the
+            // placeholder — and rows it could tell apart do not exist. macOS
+            // leaves the area plain there: Safari's Websites lists (Settings
+            // ▸ Websites ▸ Location with nothing configured) put "No
+            // Configured Websites" on an unbanded background.
+            table.usesAlternatingRowBackgroundColors = !identifiers.isEmpty
             restoring = true
             defer { restoring = false }
             if loaded != identifiers {
