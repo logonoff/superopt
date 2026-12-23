@@ -194,6 +194,7 @@ struct KeyboardPane: View {
                 Section {
                     ShortcutOutline(settings: gnomeSettings)
                         .frame(height: Self.treeHeight)
+                        .settingsListBorder()
                 } header: {
                     Text("Shortcuts")
                 }

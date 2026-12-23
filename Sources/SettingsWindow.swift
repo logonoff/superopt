@@ -55,6 +55,49 @@ enum SettingsPane: String, CaseIterable, Identifiable, Hashable {
     }
 }
 
+extension View {
+    /// The border around a scrolling list in a settings pane.
+    ///
+    /// macOS pairs the two: the HIG's Lists and tables guidance says macOS
+    /// "defines a bordered style that uses alternating row backgrounds to
+    /// help make large tables easier to use", and SwiftUI's own
+    /// `.listStyle(.bordered(alternatesRowBackgrounds: true))` draws a
+    /// stroked outline even when the list sits inside a grouped `Form`
+    /// card — measured in a probe of this exact arrangement, against a
+    /// `.plain` list in the next section that draws none. The lists here
+    /// need it: a grouped Form insets a row 10 pt, so neither can be flush
+    /// with the card the way the table in Login Items & Extensions is, and
+    /// without a stroke the only thing marking one out is its background
+    /// being a shade darker than the card.
+    ///
+    /// Drawn here rather than by `NSScrollView.borderType` because every
+    /// AppKit border type is square-cornered (measured), while SwiftUI's is
+    /// round. The radius is that style's own, measured off its corner arc.
+    ///
+    /// `.quinary` for the stroke, picked by measurement rather than by name:
+    /// drawn over the card it lands on sRGB 61 where the card is 49, which
+    /// is exactly what SwiftUI's bordered list strokes and what the Form
+    /// draws its own row dividers in — the lines this one sits between.
+    /// `.separator` reads 7 lower and is not perceptible at 1x here.
+    /// The 1 pt inset is what keeps the stroke an even tone. Every system
+    /// style is translucent, so a stroke laid straight onto the clipped list
+    /// takes its colour from whichever row is behind it and bands its way
+    /// down the edge with them (measured: 66 beside a light row, 54 beside a
+    /// dark one). SwiftUI's bordered list has no such banding — its outer
+    /// stroke measures a flat 61 the whole way down, with the rows starting
+    /// inside it — so the stroke here is given a ring of card to sit on too.
+    func settingsListBorder() -> some View {
+        let shape = RoundedRectangle(cornerRadius: 2)
+        return clipShape(shape)
+            .padding(1)
+            // Decoration only: a shape in an overlay would otherwise take
+            // the clicks and scroll gestures along its edge.
+            .overlay(RoundedRectangle(cornerRadius: 3)
+                .strokeBorder(.quinary)
+                .allowsHitTesting(false))
+    }
+}
+
 /// The selected pane's form, at the width every pane shares. The height is
 /// whatever the pane's rows need; the window accommodates it, as the HIG's
 /// settings guidance puts it ("a settings window accommodates the size of

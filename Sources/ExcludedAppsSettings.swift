@@ -132,6 +132,9 @@ struct ExcludedAppsPane: View {
                     apps: model.apps, selection: $selected, onDelete: removeSelected
                 )
                     .frame(height: Self.listHeight)
+                    .settingsListBorder()
+                    // Over the border, so the placeholder is centred in the
+                    // whole box rather than clipped with the list.
                     .overlay {
                         if model.apps.isEmpty {
                             Text("No apps are excluded.",
