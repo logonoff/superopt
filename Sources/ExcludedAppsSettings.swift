@@ -62,7 +62,7 @@ final class ExcludedAppsModel: NSObject {
         panel.allowsMultipleSelection = true
         panel.canChooseDirectories = false
         panel.directoryURL = URL(fileURLWithPath: "/Applications")
-        panel.prompt = NSLocalizedString("Add", comment: "Open panel button for adding an app")
+        panel.prompt = NSLocalizedString("Add", comment: "Button that adds an app to the list")
         panel.message = NSLocalizedString(
             "Select the apps you want to exclude.", comment: "Open panel message")
         guard panel.runModal() == .OK else { return }
@@ -97,21 +97,24 @@ final class ExcludedAppsModel: NSObject {
     }
 }
 
-/// The settings pane for the excluded apps: the apps as section rows with a
-/// +/− footer row under them.
+/// The settings pane for the excluded apps: a scrolling list of them with a
+/// +/− footer row under it.
 struct ExcludedAppsPane: View {
+    /// The height of the scrolling list, so the pane holds a constant height
+    /// however many apps are on it. The same figure the Keyboard pane's
+    /// shortcut tree uses, for the same reason.
+    private static let listHeight: CGFloat = 320
+
     @AppStorage(ExcludedApps.enabledKey) private var enabled = false
     @State private var model = ExcludedAppsModel()
-    @State private var selected: String?
+    @State private var selected: Set<String> = []
 
-    /// The selection, dropped when the app it names has left the list — the
-    /// list can change out from under the pane (an external defaults write),
-    /// and a stale selection would leave the remove button enabled with
-    /// nothing to remove.
-    private var effectiveSelected: String? {
-        guard let selected, model.apps.contains(where: { $0.id == selected })
-        else { return nil }
-        return selected
+    /// The selection, less any app that has left the list — the list can
+    /// change out from under the pane (an external defaults write), and a
+    /// stale selection would leave the remove button enabled with nothing to
+    /// remove.
+    private var effectiveSelected: Set<String> {
+        selected.intersection(model.apps.map(\.id))
     }
 
     var body: some View {
@@ -125,31 +128,18 @@ struct ExcludedAppsPane: View {
                         """, comment: "Toggle description")
                 }
 
-                ForEach(model.apps) { app in
-                    ZStack(alignment: .leading) {
-                        if effectiveSelected == app.id {
-                            Color.accentColor.opacity(0.3)
+                ExcludedAppsList(
+                    apps: model.apps, selection: $selected, onDelete: removeSelected
+                )
+                    .frame(height: Self.listHeight)
+                    .overlay {
+                        if model.apps.isEmpty {
+                            Text("No apps are excluded.",
+                                 comment: "Shown in place of an empty list of apps")
+                                .font(.callout)
+                                .foregroundStyle(.secondary)
                         }
-                        HStack(spacing: 6) {
-                            Image(nsImage: app.icon)
-                                .resizable()
-                                .frame(width: 16, height: 16)
-                            Text(verbatim: app.name)
-                        }
-                        .padding(.horizontal, 10)
                     }
-                    .padding(.horizontal, -10)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .contentShape(Rectangle())
-                    .onTapGesture { selected = selected == app.id ? nil : app.id }
-                }
-
-                if model.apps.isEmpty {
-                    Text("No apps are excluded.", comment: "Shown in place of an empty list of apps")
-                        .font(.callout)
-                        .foregroundStyle(.secondary)
-                        .frame(maxWidth: .infinity, alignment: .center)
-                }
 
                 // The +/− pair sits in a plain row, independent of the card's
                 // padding — like Finder's settings windows, not glued to the
@@ -161,20 +151,22 @@ struct ExcludedAppsPane: View {
         .toggleStyle(.switch)
     }
 
+    private func removeSelected() {
+        let identifiers = effectiveSelected
+        guard !identifiers.isEmpty else { return }
+        model.remove(identifiers)
+        selected = []
+    }
+
     /// The +/− pair under the list: one NSSegmentedControl with two 24 pt
     /// segments carrying add/remove template glyphs in a 49×24 pt rounded
     /// control, the remove segment disabled with nothing selected, sitting
     /// left-aligned under the list.
     private var buttons: some View {
         AddRemoveSegment(
-            removeEnabled: effectiveSelected != nil,
+            removeEnabled: !effectiveSelected.isEmpty,
             onAdd: { model.runAddPanel() },
-            onRemove: {
-                if let effectiveSelected {
-                    model.remove([effectiveSelected])
-                    self.selected = nil
-                }
-            })
+            onRemove: removeSelected)
             // The Form row proposes its full width; a segmented control is
             // only as wide as its segments, so hold it to its intrinsic size.
             .fixedSize()
@@ -198,8 +190,14 @@ private struct AddRemoveSegment: NSViewRepresentable {
         control.segmentStyle = .rounded
         control.trackingMode = .momentary
         control.segmentCount = 2
-        let add = NSLocalizedString("Add an app", comment: "Add button tooltip")
-        let remove = NSLocalizedString("Remove the selected app", comment: "Remove button tooltip")
+        // "Add" and "Remove", the names macOS gives the same pair in Login
+        // Items & Extensions (its `Add`/`Remove` keys in
+        // LoginItems.appex/Contents/Resources/Localizable.loctable). They
+        // also stay right for a selection of any size, which "Remove the
+        // selected app" did not once the list gained multiple selection.
+        let add = NSLocalizedString("Add", comment: "Button that adds an app to the list")
+        let remove = NSLocalizedString(
+            "Remove", comment: "Button that removes the selected apps from the list")
         // Symbol images, not NSImage(named: NSImage.addTemplateName): the
         // named lookup returns a process-wide cached instance, so setting an
         // accessibility description on it renames NSAddTemplate for every

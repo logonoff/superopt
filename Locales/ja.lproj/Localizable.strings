@@ -25,11 +25,8 @@
 /* Shortcut name: return the zoom level to 100% */
 "Actual Size" = "実際のサイズ";
 
-/* Open panel button for adding an app */
+/* Button that adds an app to the list */
 "Add" = "追加";
-
-/* Add button tooltip */
-"Add an app" = "アプリを追加";
 
 /* Shortcut name: bookmark the current webpage */
 "Add Bookmark" = "ブックマークを追加";
@@ -341,8 +338,8 @@
 /* No comment provided by engineer. */
 "Remap Linux shortcuts" = "Linuxのショートカットを再割り当て";
 
-/* Remove button tooltip */
-"Remove the selected app" = "選択したアプリをリストから削除";
+/* Button that removes the selected apps from the list */
+"Remove" = "削除";
 
 /* Shortcut name: rename the selected item */
 "Rename" = "名称変更";

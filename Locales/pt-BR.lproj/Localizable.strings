@@ -25,11 +25,8 @@
 /* Shortcut name: return the zoom level to 100% */
 "Actual Size" = "Tamanho Real";
 
-/* Open panel button for adding an app */
+/* Button that adds an app to the list */
 "Add" = "Adicionar";
-
-/* Add button tooltip */
-"Add an app" = "Adicionar um app";
 
 /* Shortcut name: bookmark the current webpage */
 "Add Bookmark" = "Adicionar Favorito";
@@ -341,8 +338,8 @@
 /* No comment provided by engineer. */
 "Remap Linux shortcuts" = "Remapear atalhos do Linux";
 
-/* Remove button tooltip */
-"Remove the selected app" = "Remover o app selecionado";
+/* Button that removes the selected apps from the list */
+"Remove" = "Remover";
 
 /* Shortcut name: rename the selected item */
 "Rename" = "Renomear";

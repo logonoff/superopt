@@ -1,9 +1,15 @@
 import Cocoa
+import Combine
 import SwiftUI
 
 /// Every pane shares this width, so switching panes never shifts the window
 /// sideways.
 private let settingsPaneWidth: CGFloat = 560
+
+/// The window's chrome above a pane — the title bar plus the `.preference`
+/// toolbar. Measured constant at 88 pt across every pane, and the one figure
+/// `SettingsPaneContent` needs that it cannot read off a window of its own.
+private let settingsWindowChrome: CGFloat = 88
 
 /// Where the selected pane is persisted between launches, so the window
 /// reopens on the pane that was last shown.
@@ -53,12 +59,37 @@ enum SettingsPane: String, CaseIterable, Identifiable, Hashable {
 /// whatever the pane's rows need; the window accommodates it, as the HIG's
 /// settings guidance puts it ("a settings window accommodates the size of
 /// the current pane").
+///
+/// Up to the screen, that is. The window is not resizable, so a pane taller
+/// than the display has no way to show the rest of itself — it is simply cut
+/// off at the bottom edge. Past that point the pane holds its own height and
+/// its form scrolls, which is what the SwiftUI `Settings` scene does with
+/// every pane (measured: a constant 450 pt whether the pane has 3 rows or
+/// 22). This is the backstop; a pane that grows a row per item should bound
+/// its own growth instead, as the Keyboard and Excluded Apps panes do.
 struct SettingsPaneContent: View {
     let pane: SettingsPane
+
+    /// Re-read when displays change: moving the window to a shorter screen,
+    /// or losing the one it was on, changes what fits.
+    @State private var maxHeight = SettingsPaneContent.fittingHeight()
 
     var body: some View {
         content
             .frame(width: settingsPaneWidth)
+            .frame(maxHeight: maxHeight)
+            .onReceive(NotificationCenter.default.publisher(
+                for: NSApplication.didChangeScreenParametersNotification)) { _ in
+                maxHeight = Self.fittingHeight()
+            }
+    }
+
+    /// The tallest a pane's form may be and still fit under the menu bar on
+    /// the main screen. `.infinity` when no screen answers, which leaves the
+    /// pane sizing itself exactly as it did before.
+    private static func fittingHeight() -> CGFloat {
+        guard let visible = NSScreen.main?.visibleFrame.height else { return .infinity }
+        return max(visible - settingsWindowChrome, 200)
     }
 
     @ViewBuilder
@@ -176,6 +207,7 @@ private final class SettingsTabViewController: NSTabViewController {
         frame.size.height = ideal + chrome
         // A settings window grows downward from its title bar.
         frame.origin.y = window.frame.maxY - frame.height
+        frame = Self.constrainToScreen(frame, of: window)
         guard abs(frame.height - window.frame.height) > 0.5 else { reveal(); return }
         if NSWorkspace.shared.accessibilityDisplayShouldReduceMotion {
             window.setFrame(frame, display: true)
@@ -219,6 +251,27 @@ private final class SettingsTabViewController: NSTabViewController {
     /// Bumped by each pass through `resize`, so a pending fallback reveal
     /// only applies to the resize that scheduled it.
     private var resizeGeneration = 0
+
+    /// Slides a frame back onto its screen. Growing downward from the title
+    /// bar is right until the pane is taller than the room below it, and a
+    /// window that cannot be resized leaves nothing the user can do about the
+    /// part that falls off the bottom.
+    ///
+    /// Only the position is corrected here. A height that does not fit cannot
+    /// be: the constraint pass that follows the switch puts the window back
+    /// at the pane's full `preferredContentSize` whatever frame this returns,
+    /// and `maxSize` does not stop it either (measured — a 1,160 pt pane came
+    /// back at 1,160 pt both ways on a 982 pt screen). Keeping the height
+    /// inside the screen is `SettingsPaneContent`'s job, upstream of the
+    /// preferred size the constraint pass reads.
+    private static func constrainToScreen(_ frame: NSRect, of window: NSWindow) -> NSRect {
+        guard let visible = (window.screen ?? NSScreen.main)?.visibleFrame else { return frame }
+        var frame = frame
+        // Bottom edge first, then the top: the title bar has to stay reachable.
+        frame.origin.y = max(frame.origin.y, visible.minY)
+        frame.origin.y = min(frame.origin.y, visible.maxY - frame.height)
+        return frame
+    }
 
     /// Reopens on the pane that was last shown.
     private static func storedPaneIndex() -> Int {

@@ -25,11 +25,8 @@
 /* Shortcut name: return the zoom level to 100% */
 "Actual Size" = "실제 크기";
 
-/* Open panel button for adding an app */
+/* Button that adds an app to the list */
 "Add" = "추가";
-
-/* Add button tooltip */
-"Add an app" = "앱 추가";
 
 /* Shortcut name: bookmark the current webpage */
 "Add Bookmark" = "북마크 추가";
@@ -341,8 +338,8 @@
 /* No comment provided by engineer. */
 "Remap Linux shortcuts" = "Linux 단축키 바꾸기";
 
-/* Remove button tooltip */
-"Remove the selected app" = "선택한 앱 제거";
+/* Button that removes the selected apps from the list */
+"Remove" = "제거";
 
 /* Shortcut name: rename the selected item */
 "Rename" = "이름 변경";
