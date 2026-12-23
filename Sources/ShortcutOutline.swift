@@ -113,6 +113,12 @@ struct ShortcutOutline: NSViewRepresentable {
         let scroll = NSScrollView()
         scroll.documentView = outline
         scroll.hasVerticalScroller = true
+        // No scroller while every category is collapsed and the nine rows
+        // fit. "Show scroll bars" on its default of Automatic means the
+        // always-visible legacy scroller whenever a mouse is attached, and
+        // that one takes width from the rows as well as showing a
+        // full-length knob with nothing to scroll.
+        scroll.autohidesScrollers = true
         scroll.borderType = .noBorder
         return scroll
     }
